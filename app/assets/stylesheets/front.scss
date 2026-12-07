@@ -77,7 +77,8 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);text-align: cente
 #mom {clear:both;float:left;width:100%;padding:0}
 .sub_main {padding-bottom:2rem;margin-bottom:2.5rem}
 .page-header {float:left;width:100%;margin:1rem 0;padding-bottom:7px;border-bottom:1px solid var(--bs-border-color)}
-.page-header h2 {float:left;margin-top:0.5rem;margin-bottom:0.5rem;font-weight:bold}
+.page-header h1, .page-header h2 {float:left;margin-top:0.5rem;margin-bottom:0.5rem;font-weight:bold}
+.page-header nav[aria-label="breadcrumb"] {float:right}
 .page-header .breadcrumb  {float:right;margin:0;padding:0.5rem 1rem;background-color: $secondary-bg;border-radius:0.5rem }
 .alert-success {clear:both}
 #sl_ad {clear:both;margin-bottom:1.5rem}
@@ -113,7 +114,7 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);text-align: cente
 
 /* header */
 header {position:relative;background:#eee;border-bottom:1px solid var(--bs-border-color)}
-header h1 a.navbar-brand  {display:block;margin:1rem 0 0;padding:0;font-size:2rem;color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1))}
+header .site-brand a.navbar-brand  {display:block;margin:1rem 0 0;padding:0;font-size:2rem;color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1))}
 header nav { position: relative; z-index: 999; margin:0; padding:0}
 header nav li {list-style: none; margin: 0 0 0 20px}
 header nav li.active a {font-weight:bold}
@@ -175,7 +176,7 @@ footer form {position:absolute;top:10px;right:10px}
 #main_main article {position:relative;margin:0 0 3em;padding-left:0px}
 #main_main article ul {list-style: none outside none;margin-bottom:10px;padding:0}
 #main_main article ul li a img {width:100%}
-#main_main article h3 {margin:0 0 1em;padding:0.5em 0;border-bottom:1px solid var(--bs-border-color)}
+#main_main article h2, #main_main article h3 {margin:0 0 1em;padding:0.5em 0;border-bottom:1px solid var(--bs-border-color)}
 #main_main a.more {position:absolute;top:1em;right:5px;color:#999}
 #main_main .section_main2 article {margin-right:30px;width:220px}
 #main_main .section_main2 .article3 {float:right;margin-right:0}
@@ -348,9 +349,9 @@ a.left:active {background-position: -60px 0}
     .container {width: 100%;max-width:none}
     .container>.row {margin-right:0;margin-left:0}
     header {border-bottom:0;margin:0}
-	header h1 {font-size:1.6em}
-	header h1 a:hover {text-decoration:none}
-	header h1 a:active {color:red}
+	header .site-brand {font-size:1.6em}
+	header .site-brand a:hover {text-decoration:none}
+	header .site-brand a:active {color:red}
 	#mom {width:100%;margin:0}
 	#main {margin:0;padding:0 0 2%;width:100%;border-radius:5px}
 	#sl_main_gallery .carousel-inner a.m_nm {margin-right:0};

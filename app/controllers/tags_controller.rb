@@ -5,6 +5,8 @@ class TagsController < ApplicationController
   # GET /tags.json
   def index
     if params[:tag].present?
+      @title = "##{params[:tag]} - #{t('activerecord.models.tag')}"
+      @meta_description = "'#{params[:tag]}' 태그가 달린 글 목록입니다. #{t(:meta_description_blog)}"
       @blogs = Blog.tagged_with(params[:tag]).page(params[:page]).per(15)
       @blog_categories=BlogCategory.where(:leaf=>true).where(:enable=>true)
     end

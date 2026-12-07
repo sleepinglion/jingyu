@@ -39,12 +39,10 @@
 	<% end %>
 	<div class="row">
 		<div class="btn-group btn-group-lg col-12 mt-3" role="group">
-			<%= link_to t(:link_list),blogs_path(page: params[:page], blog_category_id: @blog_category), class: 'btn btn-secondary btn-large btn-block' %>
+			<%= link_to t(:link_list),blogs_path(blog_category_id: @blog_category&.id), class: 'btn btn-secondary btn-large btn-block' %>
 		</div>
 	</div>
 </div>
 <% content_for :json_ld do %>
-	<script type="application/ld+json">
-		<%= raw(JSON.pretty_generate(json_ld_for_blog(@blog))) %>
-	</script>
+  <%= json_ld_script(json_ld_for_blog(@blog)) %>
 <% end %>

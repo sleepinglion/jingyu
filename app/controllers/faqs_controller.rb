@@ -6,8 +6,7 @@ class FaqsController < ApplicationController
     super(*params)
     @controller_name=t('activerecord.models.faq')
     @title=t('activerecord.models.faq')
-    @meta_description=t(:eta_description_faq)
-    @page_itemtype="http://schema.org/FAQPage"
+    @meta_description=t(:meta_description_faq)
   end
   # GET /faqs
   # GET /faqs.json
@@ -36,6 +35,7 @@ class FaqsController < ApplicationController
   # GET /faqs/1.json
   def show
     @title = @faq.title
+    @meta_description = @faq.content.presence || t(:meta_description_faq)
 
     condition={enable: true}
 

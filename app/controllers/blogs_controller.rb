@@ -9,7 +9,7 @@ class BlogsController < ApplicationController
 
     if params[:blog_category_id]
       @blog_category = BlogCategory.find(params[:blog_category_id])
-      @title = t('activerecord.models.blog')+" > #{@blog_category.title}"
+      @title = "#{@blog_category.title} - #{t('activerecord.models.blog')}"
       @meta_description = "#{@blog_category.title} 카테고리 글 목록입니다. #{t(:meta_description_blog)}"
       @blogs = Blog.where(blog_category_id: @blog_category.id).order(id: :desc).page(params[:page]).per(15)
     else
@@ -32,12 +32,14 @@ class BlogsController < ApplicationController
     @comment  = Comment.build_from(@blog, current_user, "")
     @blog_categories = BlogCategory.where(enable: true)
 
-    @meta_description = @blog.description.presence || t(:meta_description_blog)
-    @title=@blog.title
+    @meta_description = @blog.description.presence || @blog.content.presence || t(:meta_description_blog)
+    @title = @blog.title
+    @meta_type = 'article'
+    @meta_published_at = @blog.created_at
+    @meta_modified_at = @blog.updated_at
+    @meta_image = @blog.blog_picture.picture.large_thumb.url if @blog.blog_picture&.picture.present?
 
-    if params[:blog_category_id]
-      @blog_category = BlogCategory.find(params[:blog_category_id])
-    end
+    @blog_category = @blog.blog_category
 
     @related_blogs = Blog.joins(:tags)
                          .where(tags: { id: @blog.tags.ids })
@@ -45,7 +47,6 @@ class BlogsController < ApplicationController
                          .distinct
                          .limit(5)
 
-    set_meta_tags canonical: blog_url(@blog)
 
     respond_to do |format|
       format.html # show.html.erb

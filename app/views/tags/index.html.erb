@@ -1,17 +1,17 @@
-<% breadcrumb :blogs %>
+<% breadcrumb :tag, params[:tag] %>
 <section id="sl_blog_index">
   <section id="sl_blog">
   <% unless @blogs.empty? %>
   <% @blogs.each do |blog| %>
   <article class="media p-3 rounded">
-    <%=link_to blog_path(blog), class: "pull-left",rel: "nofollow" do %>
+    <%=link_to blog_path(blog), class: "pull-left" do %>
     <% unless blog.blog_pictures_count.zero? %>
-      <%=image_tag blog.blog_picture.picture.small_thumb.url, :class=>"media-object",:alt=>"..." %>
+      <%=image_tag blog.blog_picture.picture.small_thumb.url, :class=>"media-object",:alt=>blog.title,:loading=>"lazy" %>
     <% end %>
     <% end %>
     <div class="media-body">
-      <h3 class="media-heading" itemprop="name"><%=link_to blog.title,blog_path(blog) %></h3>
-      <p itemprop="description"><%=link_to blog.description,blog_path(blog) %></p>
+      <h3 class="media-heading"><%=link_to blog.title,blog_path(blog) %></h3>
+      <p><%=link_to blog.description,blog_path(blog) %></p>
     </div>
   </article>
   <% end %>

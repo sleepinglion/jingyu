@@ -1,18 +1,21 @@
 <div class="row">
 	<div class="col-12">
 		<div class="page-header">
-			<h2><span><%=@title %></span></h2>
+			<h1 class="h2"><span><%= @title.presence || t(:application_name) %></span></h1>
 			<% breadcrumbs.tap do |links| %>
 				<% if links.any? %>
-					<ol class="breadcrumb">
-						<% links.each do |link| %>
-						  <li class="breadcrumb-item<%= ' active' if link.current? %>">
-							<%= link_to_unless(link.current?, link.text, link.url) %>
-						  </li>
-						<% end %>
-					</ol>
+					<nav aria-label="breadcrumb">
+						<ol class="breadcrumb">
+							<% links.each do |link| %>
+							  <li class="breadcrumb-item<%= ' active' if link.current? %>"<%= ' aria-current="page"'.html_safe if link.current? %>>
+								<%= link_to_unless(link.current?, link.text, link.url) %>
+							  </li>
+							<% end %>
+						</ol>
+					</nav>
+					<%= json_ld_script(json_ld_for_breadcrumbs(links)) %>
 				<% end %>
-			  <% end %>
+			<% end %>
 		</div>
 	</div>
 </div>

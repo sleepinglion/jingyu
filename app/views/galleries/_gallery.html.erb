@@ -24,7 +24,7 @@
 		<div id="sl_gallery_left" class="col-12 col-lg-7">
 			<%=link_to gallery.photo.to_s,{:title=>gallery.title, :'data-fancybox'=>"gallery" } do %>
 				<figure>
-					<%= image_tag gallery.photo.large_thumb.url,:class=>'img-responsive w-100' %>
+					<%= image_tag gallery.photo.large_thumb.url,:class=>'img-responsive w-100',:alt=>gallery.title %>
 					<figcaption id="gallery<%= gallery.id %>_img<%= gallery.id %>_span" class="image_caption">
 						<%= gallery.title %>
 					</figcaption>

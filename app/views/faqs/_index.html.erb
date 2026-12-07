@@ -56,7 +56,5 @@
 	</div>
 </section>
 <% content_for :json_ld do %>
-	<script type="application/ld+json">
-		<%= raw(JSON.pretty_generate(json_ld_for_faq_page(@faqs))) %>
-	</script>
+  <%= json_ld_script(json_ld_for_faq_page(@faqs)) %>
 <% end %>

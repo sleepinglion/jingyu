@@ -5,6 +5,7 @@ class NoticesController < ApplicationController
   # GET /notices
   # GET /notices.json
   def index
+    @title = t('activerecord.models.notice')
     @notices = Notice.order(:id=>'desc').page(params[:page]).per(15)
   end
 
@@ -12,6 +13,10 @@ class NoticesController < ApplicationController
   # GET /notices/1.json
   def show
     @title = @notice.title
+    @meta_description = @notice.content.presence || t(:meta_description)
+    @meta_type = 'article'
+    @meta_published_at = @notice.created_at
+    @meta_modified_at = @notice.updated_at
   end
 
   # GET /notices/new

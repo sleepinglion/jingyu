@@ -5,14 +5,14 @@
   <% unless @blogs.empty? %>
   <% @blogs.each do |blog| %>
   <article class="media p-3 rounded" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
-		<%=link_to blog_path(blog,{:blog_category_id=>@blog_category,:page=>params[:page]}),:class=>"pull-left" do %>
+		<%=link_to blog_path(blog),:class=>"pull-left" do %>
     <% unless blog.blog_pictures_count.zero? %>
-      <%=image_tag blog.blog_picture.picture.small_thumb.url, :class=>"media-object",:alt=>"..." %>
+      <%=image_tag blog.blog_picture.picture.small_thumb.url, :class=>"media-object",:alt=>blog.title,:loading=>"lazy" %>
     <% end %>
     <% end %>
     <div class="media-body">
-      <h3 class="media-heading"><%=link_to blog.title,blog_path(blog,{:blog_category_id=>@blog_category,:page=>params[:page]}) %></h3>
-      <p><%=link_to blog.description,blog_path(blog,{:blog_category_id=>@blog_category,:page=>params[:page]}) %></p>
+      <h3 class="media-heading"><%=link_to blog.title,blog_path(blog) %></h3>
+      <p><%=link_to blog.description,blog_path(blog) %></p>
 			<p class="tags">
         <% blog.tags.each do |tag| %>
 				<% if tag.name? %>

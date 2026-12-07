@@ -12,13 +12,13 @@ class ApplicationController < ActionController::Base
 
   def default_meta_tags
     meta_title       = @title.presence || t(:default_title)
-    meta_description = @meta_description.presence || t(:meta_description)
-    meta_image       = @meta_image.presence || t(:meta_image)
+    meta_description = seo_text(@meta_description).presence || t(:meta_description)
+    meta_image       = absolute_seo_url(@meta_image.presence || t(:meta_image))
     canonical        = @meta_url.presence || canonical_url_for_current_page
     og_title         = @og_title.presence || meta_title
     og_type          = @meta_type.presence || 'website'
 
-    {
+    tags = {
       site: t(:application_name),
       title: meta_title,
       description: meta_description,
@@ -35,7 +35,7 @@ class ApplicationController < ActionController::Base
         image: meta_image,
         type: og_type,
         site_name: t(:application_name),
-        locale: I18n.locale.to_s
+        locale: og_locale
       },
       twitter: {
         card: 'summary_large_image',
@@ -44,6 +44,41 @@ class ApplicationController < ActionController::Base
         image: meta_image
       }
     }
+
+    if og_type == 'article'
+      tags[:article] = {
+        published_time: @meta_published_at&.iso8601,
+        modified_time: @meta_modified_at&.iso8601
+      }.compact
+    end
+
+    tags
+  end
+
+  # HTML/줄바꿈이 섞인 본문을 meta description 용 평문으로 변환
+  def seo_text(value, length: 160)
+    return nil if value.blank?
+
+    text = value.respond_to?(:to_plain_text) ? value.to_plain_text : value.to_s
+    text = ActionController::Base.helpers.strip_tags(text).squish
+    text.truncate(length, separator: ' ', omission: '…')
+  end
+  helper_method :seo_text
+
+  # 상대경로(/images/..)나 프로토콜 생략 URL(//host/..)을 절대 URL 로 변환
+  def absolute_seo_url(url)
+    return nil if url.blank?
+
+    url = url.to_s
+    return url if url.start_with?('http://', 'https://')
+    return "https:#{url}" if url.start_with?('//')
+
+    "#{t(:site_full_url)}/#{url.sub(%r{\A/+}, '')}"
+  end
+  helper_method :absolute_seo_url
+
+  def og_locale
+    { 'ko' => 'ko_KR', 'en' => 'en_US', 'zh-CN' => 'zh_CN' }[I18n.locale.to_s] || 'ko_KR'
   end
 
   # 내부 링크에 locale 유지
@@ -99,10 +134,16 @@ class ApplicationController < ActionController::Base
 
   # 공통 noindex 규칙
   # 필요하면 각 컨트롤러에서 override 가능
+  #
+  # - 페이지네이션(page=2..)·카테고리 목록은 고유 콘텐츠이므로 색인 허용(self canonical)
+  # - 상세 페이지에 붙은 추적용 파라미터(page, blog_category_id 등)는 canonical 로 정리되므로 noindex 하지 않음
+  # - 로그인/회원가입/작성·수정 폼, 검색·정렬 결과, 레이아웃 없는 조각 페이지는 noindex
   def seo_noindex?
+    return @seo_noindex unless @seo_noindex.nil?
+    return true unless request.get? || request.head?
+    return true if devise_controller?
+    return true if %w[new edit popup].include?(action_name)
     return true if params[:no_layout].present?
-    return true if params[:sort].present?
-    return true if params[:q].present?
 
     if controller_name == "tags"
       tag = ActsAsTaggableOn::Tag.find_by(name: params[:tag])
@@ -111,27 +152,25 @@ class ApplicationController < ActionController::Base
       return true if tag.taggings_count.to_i < 5
     end
 
-    filter_keys = %w[list_type locale tag tags search_type search keyword order gallery_category_id blog_category_id per view tab page utf8]
-
-    (params.keys.map(&:to_s) & filter_keys).any?
+    noindex_keys = %w[sort order q search search_type keyword list_type per view tab utf8]
+    (request.query_parameters.keys.map(&:to_s) & noindex_keys).any?
   end
 
-  # canonical에는 locale(비기본 언어만) + page(2 이상만)만 허용
-  # 나머지 sort/filter/q 등은 제거
+  # canonical 에는 목록 페이지의 page(2 이상)와 카테고리 파라미터만 허용
+  # 나머지 sort/filter/q/locale 등은 제거
   def canonical_url_for_current_page
     allowed = {}
 
-    page = params[:page].to_i
-    allowed[:page] = page if page > 1
+    if action_name == 'index'
+      allowed[:blog_category_id]    = params[:blog_category_id].to_i    if controller_name == 'blogs'     && params[:blog_category_id].present?
+      allowed[:gallery_category_id] = params[:gallery_category_id].to_i if controller_name == 'galleries' && params[:gallery_category_id].present?
+      allowed[:faq_category_id]     = params[:faq_category_id].to_i     if controller_name == 'faqs'      && params[:faq_category_id].present?
 
-    locale = params[:locale].presence&.to_s
-    if locale.present? && locale != I18n.default_locale.to_s
-      allowed[:locale] = locale
+      page = params[:page].to_i
+      allowed[:page] = page if page > 1
     end
 
-    uri = URI.parse(request.base_url + request.path)
-    uri.query = allowed.to_query.presence
-    uri.to_s
+    "#{t(:site_full_url)}#{request.path}#{allowed.present? ? "?#{allowed.to_query}" : ''}"
   end
 
   def current_ability

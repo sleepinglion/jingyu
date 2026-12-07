@@ -1,6 +1,5 @@
 class HomeController < ApplicationController
   def index
-    set_meta_tags canonical: root_url
 
     @notices = Notice.order('id desc').page(0).per(5)
     @questions = Question.order('id desc').page(0).per(5)
@@ -24,7 +23,9 @@ class HomeController < ApplicationController
   end
 
   def feed
-    @blogs = Blog.all.where(:enable=>true)
+    @application_name = t(:application_name)
+    @meta_description = t(:meta_description)
+    @blogs = Blog.where(enable: true).order(id: :desc).limit(30)
     respond_to do |format|
       format.rss { render :layout => false }
     end

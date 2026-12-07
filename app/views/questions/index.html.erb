@@ -23,7 +23,7 @@
 				<% @questions.each do |question| %>
 					<tr data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
 						<td class="sl_t_name"><%=question.user.nickname %></td>
-						<td class="sl_t_title"> <% if(question.secret?) %><%=image_tag('lock.png') %><% if question.user==current_user %>  <%=link_to question.title,question %> <% else %>비밀글입니다.<% end %><% else %> <%=link_to question.title,question %><% end %> </td>
+						<td class="sl_t_title"> <% if(question.secret?) %><%=image_tag('lock.png', alt: '비밀글') %><% if question.user==current_user %>  <%=link_to question.title,question %> <% else %>비밀글입니다.<% end %><% else %> <%=link_to question.title,question %><% end %> </td>
 						<td class="text-right"><% if question.comment_threads.count.zero? %><%=t(:answer) %><% else %><%=t(:no_answer) %><% end %></td>
 						<td class="text-right"><%=question.count+question.impressionist_count(:filter=>:ip_address) %></td>
 						<td class="text-center"><%=time_ago_in_words question.created_at.to_date %></td>
@@ -43,7 +43,5 @@
 	</div>
 </div>
 <% content_for :json_ld do %>
-	<script type="application/ld+json">
-		<%= raw(JSON.pretty_generate(qa_page_jsonld(@questions))) %>
-	</script>
+  <%= json_ld_script(json_ld_for_question_list(@questions)) %>
 <% end %>

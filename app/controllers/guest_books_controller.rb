@@ -23,6 +23,7 @@ class GuestBooksController < ApplicationController
   # GET /guest_books/1.json
   def show
     @title = @guest_book.title
+    @meta_description = @guest_book.content.presence || t(:meta_description_guest_book)
     @comment  = Comment.build_from(@guest_book, current_user, "")
 
     respond_to do |format|

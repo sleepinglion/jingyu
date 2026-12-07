@@ -15,6 +15,11 @@ crumb :blog do |blog|
    parent :blogs
 end
 
+crumb :tag do |tag|
+   link "##{tag}", tag_path(tag: tag)
+   parent :blogs
+end
+
 crumb :galleries do
    link t('activerecord.models.gallery'), galleries_path
 end

@@ -22,6 +22,8 @@ class QuestionsController < ApplicationController
   # GET /questions/1.json
   def show
     @title = @question.title
+    @meta_description = @question.content.presence || t(:meta_description_question)
+    @seo_noindex = true if @question.secret?
     @comment  = Comment.build_from(@question, current_user, "")
 
     respond_to do |format|
