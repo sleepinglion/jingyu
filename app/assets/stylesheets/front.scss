@@ -282,7 +282,8 @@ footer form {position:absolute;top:10px;right:10px}
   --bs-link-color-rgb: 10,88,202;
   --bs-link-hover-color: #084298;
   --bs-link-hover-color-rgb: 8,66,152;
-  --sl-row-hover: rgba(0,0,0,.03);
+  --sl-row-stripe: rgba(0,0,0,.025);
+  --sl-row-hover: rgba(0,0,0,.055);
   --sl-muted: #5c636e;
 }
 [data-bs-theme="dark"] {
@@ -296,7 +297,8 @@ footer form {position:absolute;top:10px;right:10px}
   --bs-link-color-rgb: 110,168,254;
   --bs-link-hover-color: #9ec5fe;
   --bs-link-hover-color-rgb: 158,197,254;
-  --sl-row-hover: rgba(255,255,255,.04);
+  --sl-row-stripe: rgba(255,255,255,.03);
+  --sl-row-hover: rgba(255,255,255,.07);
   --sl-muted: #a3aab4;
 }
 
@@ -432,6 +434,7 @@ footer form {position:absolute;top:10px;right:10px}
   display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;cursor:pointer;transition:background .15s;
 }
 .sl-list-item + .sl-list-item, .sl-blog-item + .sl-blog-item {border-top:1px solid var(--sl-card-border)}
+.sl-list-item:nth-child(even) {background:var(--sl-row-stripe)}
 .sl-list-item:hover, .sl-blog-item:hover {background:var(--sl-row-hover)}
 .sl-list-main, .sl-blog-text {flex:1;min-width:0}
 .sl-list-title {display:flex;align-items:center;gap:.35rem;margin:0 0 .3rem;font-size:1.05rem;font-weight:700;line-height:1.4}
