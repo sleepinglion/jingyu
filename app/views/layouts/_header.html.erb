@@ -3,7 +3,7 @@
     <div class="container">
       <!-- 서비스 이름 (왼쪽) -->
       <%# 홈에서만 사이트명을 h1 으로, 하위 페이지는 페이지 제목(page_header)이 h1 %>
-      <%= content_tag(current_page?(root_path) ? :h1 : :div, class: 'site-brand h1') do %><%= link_to root_path, class: "navbar-brand" do %><%= image_tag '/icon.svg', alt: '', width: 36, height: 36, class: 'brand-logo' %><span class="brand-name"><%= t(:service_name) %></span><% end %><% end %>
+      <%= content_tag(current_page?(root_path) ? :h1 : :div, class: 'site-brand h1') do %><%= link_to root_path, class: "navbar-brand" do %><span class="brand-name"><%= t(:service_name) %></span><% end %><% end %>
 
       <!-- 모바일 토글 버튼 (오른쪽 끝) -->
       <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="메뉴 열기">
