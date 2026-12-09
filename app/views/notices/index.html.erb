@@ -1,46 +1,31 @@
 <% breadcrumb :notices %>
-<div id="sl_notice_index">
-	<article class="table-responsive-lg">
-		<table class="table table-striped table-hover">
-			<colgroup>
-				<col style="width:130px" />
-				<col />
-				<col style="width:100px" />
-				<col style="width:130px" />
-			</colgroup>
-			<thead class="thead-default">
-				<tr>
-					<th class="sl_t_sl_t_name hidden-sm hidden-xs"><%=t(:label_name) %></th>
-					<th class="sl_t_title"><%=t(:label_title) %></th>
-					<th class="text-right"><%=t(:label_count) %></th>
-					<th class="text-center"><%=t(:label_created_at) %></th>
-				</tr>
-			</thead>
-			<tbody>
-				<% unless @notices.empty? %>
-				<% @notices.each do |notice| %>
-				<tr>
-					<td class="sl_t_name hidden-sm hidden-xs"><%=userName(notice,10) %></td>
-					<td><p><%= link_to notice.title, notice  %></p></td>
-					<td class="sl_right"><%=notice.impressionist_count(:filter=>:ip_address) %></td>
-					<td class="sl_right"><%=time_ago_in_words notice.created_at.to_date %></td>
-				</tr>
-				<% end %>
-				<% else %>
-				<tr>
-					<td colspan="4"><p><%=t(:no_data) %></p></td>
-				</tr>
-				<% end %>
-			</tbody>
-		</table>
-	</article>
-	<div id="sl_bottom_menu">
+<section id="sl_notice_index" class="sl-list-page">
+	<div class="sl-list">
+		<% unless @notices.empty? %>
+			<% @notices.each do |notice| %>
+				<article class="sl-list-item" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+					<div class="sl-list-icon" aria-hidden="true"><i class="material-icons">campaign</i></div>
+					<div class="sl-list-main">
+						<h2 class="sl-list-title"><%= link_to notice.title, notice %></h2>
+						<div class="sl-meta">
+							<span><i class="material-icons">person</i><%= userName(notice,10) %></span>
+							<span><i class="material-icons">schedule</i><%= time_ago_in_words notice.created_at.to_date %></span>
+							<span><i class="material-icons">visibility</i><%= notice.impressionist_count(:filter=>:ip_address) %></span>
+						</div>
+					</div>
+				</article>
+			<% end %>
+		<% else %>
+			<p class="sl-empty"><%= t(:no_data) %></p>
+		<% end %>
+	</div>
+	<div class="sl-list-footer">
 		<% if can? :create, Notice %>
-		<%= link_to t(:link_new), new_notice_path,:rel=>"nofollow" %>
+			<%= link_to new_notice_path, rel: "nofollow", class: "btn sl-btn-primary" do %><i class="material-icons">edit</i><%= t(:link_new) %><% end %>
 		<% end %>
 		<%= paginate @notices %>
 	</div>
-</div>
+</section>
 <% content_for :json_ld do %>
   <%= json_ld_script(json_ld_for_notice_list(@notices)) %>
 <% end %>

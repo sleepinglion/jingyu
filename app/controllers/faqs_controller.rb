@@ -20,6 +20,7 @@ class FaqsController < ApplicationController
       @categoryId=params[:faq_category_id].to_i
 
       condition[:faq_category_id]=@categoryId
+      @title = FaqCategory.find_by(id: @categoryId)&.title || @title
     end
 
     @faq_count = Faq.where(condition).count
@@ -35,7 +36,7 @@ class FaqsController < ApplicationController
   # GET /faqs/1.json
   def show
     @title = @faq.title
-    @meta_description = @faq.content.presence || t(:meta_description_faq)
+    @meta_description = @faq.content.present? ? @faq.content.to_plain_text.squish.truncate(160) : t(:meta_description_faq)
 
     condition={enable: true}
 

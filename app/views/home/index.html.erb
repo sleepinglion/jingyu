@@ -1,7 +1,9 @@
-<%= render :partial => 'galleries/index' %>
-<%= render :partial => 'blogs/index' %>
-<%= render :partial => 'notices/index' %>
-<%= render :partial => 'questions/index' %>
+<div class="row g-4">
+  <%= render :partial => 'galleries/index' %>
+  <%= render :partial => 'blogs/index' %>
+  <%= render :partial => 'notices/index' %>
+  <%= render :partial => 'questions/index' %>
+</div>
 <% content_for :json_ld do %>
   <%= json_ld_script(json_ld_tag()) %>
 <% end %>

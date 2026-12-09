@@ -1,38 +1,35 @@
 <% breadcrumb :blogs %>
-<section id="sl_blog_index">
-	<%=render 'categories' %>
-  <section id="sl_blog">
-  <% unless @blogs.empty? %>
-  <% @blogs.each do |blog| %>
-  <article class="media p-3 rounded" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
-		<%=link_to blog_path(blog),:class=>"pull-left" do %>
-    <% unless blog.blog_pictures_count.zero? %>
-      <%=image_tag blog.blog_picture.picture.small_thumb.url, :class=>"media-object",:alt=>blog.title,:loading=>"lazy" %>
-    <% end %>
-    <% end %>
-    <div class="media-body">
-      <h3 class="media-heading"><%=link_to blog.title,blog_path(blog) %></h3>
-      <p><%=link_to blog.description,blog_path(blog) %></p>
-			<p class="tags">
-        <% blog.tags.each do |tag| %>
-				<% if tag.name? %>
-        <%=link_to "##{tag}",tag_path(:tag => tag.name) %>
-        <% end %>
-				<% end %>
-      </p>
-    </div>
-  </article>
-  <% end %>
-	<% else %>
-  <div>
-  	<p><%=t(:no_data) %></p>
-  </div>
-  <% end %>
-  <div id="sl_bottom_menu">
-  <% if can? :create, Blog %>
-  <%= link_to t(:link_new), new_blog_path,:rel=>"nofollow",:class=>"btn btn-default" %>
-  <% end %>
-  <%= paginate @blogs %>
-  </div>
-	</section>
+<section id="sl_blog_index" class="sl-list-page">
+	<%= render 'categories' %>
+	<div class="sl-blog-list">
+		<% unless @blogs.empty? %>
+			<% @blogs.each do |blog| %>
+				<article class="sl-blog-item" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+					<div class="sl-blog-text">
+						<h2 class="sl-list-title"><%= link_to blog.title, blog_path(blog) %></h2>
+						<% if blog.description.present? %><p class="sl-blog-desc"><%= blog.description %></p><% end %>
+						<div class="sl-meta">
+							<time datetime="<%= blog.created_at.iso8601 %>" title="<%= l(blog.created_at.to_date, format: :long) %>"><i class="material-icons">schedule</i><%= time_ago_in_words blog.created_at.to_date %></time>
+							<% blog.tags.select(&:name?).first(4).each do |tag| %>
+								<%= link_to "##{tag}", tag_path(:tag => tag.name), class: 'sl-tag' %>
+							<% end %>
+						</div>
+					</div>
+					<% unless blog.blog_pictures_count.zero? %>
+						<%= link_to blog_path(blog), class: 'sl-blog-thumb', tabindex: -1 do %>
+							<%= image_tag blog.blog_picture.picture.small_thumb.url, alt: blog.title, loading: "lazy" %>
+						<% end %>
+					<% end %>
+				</article>
+			<% end %>
+		<% else %>
+			<p class="sl-empty"><%= t(:no_data) %></p>
+		<% end %>
+	</div>
+	<div class="sl-list-footer">
+		<% if can? :create, Blog %>
+			<%= link_to new_blog_path, rel: "nofollow", class: "btn sl-btn-primary" do %><i class="material-icons">edit</i><%= t(:link_new) %><% end %>
+		<% end %>
+		<%= paginate @blogs %>
+	</div>
 </section>

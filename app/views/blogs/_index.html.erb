@@ -1,16 +1,18 @@
-<article id="sl_main_blog" class="col-12">
-	<h2 class="h3"><%=t('activerecord.models.blog') %></h2>
-	<ul>
+<article id="sl_main_blog" class="sl-board col-12">
+	<div class="sl-board-header">
+		<h2><i class="material-icons">article</i><%= t('activerecord.models.blog') %></h2>
+		<%= link_to blogs_path, class: 'more' do %><%= t(:link_more) %><i class="material-icons">chevron_right</i><% end %>
+	</div>
+	<ul class="sl-board-list">
 		<% unless @blogs.empty? %>
 			<% @blogs.each do |blog| %>
 				<li>
-					<%= link_to blog.title, blog  %>
-					<span class="d-none d-lg-block text-muted" style="float:right;"><%=time_ago_in_words blog.created_at.to_date %></span>
+					<%= link_to blog.title, blog, class: 'sl-title' %>
+					<time class="sl-date" datetime="<%= blog.created_at.iso8601 %>"><%= time_ago_in_words blog.created_at.to_date %></time>
 				</li>
 			<% end %>
 		<% else %>
-			<li><%=t(:no_data) %></li>
+			<li class="sl-empty"><%= t(:no_data) %></li>
 		<% end %>
 	</ul>
-	<%=link_to t(:link_more),blogs_path,:class=>'more' %>
 </article>

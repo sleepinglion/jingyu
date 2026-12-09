@@ -12,7 +12,8 @@ export default class extends Controller {
                 textFont: null,
                 textColour: null,
                 weight: true,
-                depth: 1
+                depth: 1,
+                minBrightness: 0.55
             })
         } else {
             this.handleFailure()

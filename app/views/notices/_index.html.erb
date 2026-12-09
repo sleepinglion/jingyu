@@ -1,16 +1,18 @@
-<article id="sl_main_notice" class="col-12">
-	<h2 class="h3"><%=t('activerecord.models.notice') %></h2>
-	<ul>
+<article id="sl_main_notice" class="sl-board col-12 col-lg-6">
+	<div class="sl-board-header">
+		<h2><i class="material-icons">campaign</i><%= t('activerecord.models.notice') %></h2>
+		<%= link_to notices_path, class: 'more' do %><%= t(:link_more) %><i class="material-icons">chevron_right</i><% end %>
+	</div>
+	<ul class="sl-board-list">
 		<% unless @notices.empty? %>
-		<% @notices.each do |notice| %>
-		<li>
-			<%= link_to notice.title, notice  %>
-			<span class="d-none d-lg-block text-muted" style="float:right;"><%=time_ago_in_words notice.created_at.to_date %></span>
-		</li>
-		<% end %>
+			<% @notices.each do |notice| %>
+				<li>
+					<%= link_to notice.title, notice, class: 'sl-title' %>
+					<time class="sl-date" datetime="<%= notice.created_at.iso8601 %>"><%= time_ago_in_words notice.created_at.to_date %></time>
+				</li>
+			<% end %>
 		<% else %>
-		<li><%=t(:no_data) %></li>
+			<li class="sl-empty"><%= t(:no_data) %></li>
 		<% end %>
 	</ul>
-	<%=link_to t(:link_more),notices_path,:class=>'more' %>
 </article>

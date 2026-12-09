@@ -1,17 +1,19 @@
-<article id="sl_main_question" class="col-12">
-	<h2 class="h3"><%=t('activerecord.models.question') %></h2>
-	<ul>
+<article id="sl_main_question" class="sl-board col-12 col-lg-6">
+	<div class="sl-board-header">
+		<h2><i class="material-icons">forum</i><%= t('activerecord.models.question') %></h2>
+		<%= link_to questions_path, class: 'more' do %><%= t(:link_more) %><i class="material-icons">chevron_right</i><% end %>
+	</div>
+	<ul class="sl-board-list">
 		<% unless @questions.empty? %>
-		<% @questions.each do |question| %>
-		<li>
-			<span class="sl_name"><%=userName(question,7) %></span>
-			<%= link_to question.title, question  %>
-			<span class="d-none d-lg-block text-muted" style="float:right;"><%=time_ago_in_words question.created_at.to_date %></span>
-		</li>
-		<% end %>
+			<% @questions.each do |question| %>
+				<li>
+					<span class="sl-name"><%= userName(question,7) %></span>
+					<%= link_to question.title, question, class: 'sl-title' %>
+					<time class="sl-date" datetime="<%= question.created_at.iso8601 %>"><%= time_ago_in_words question.created_at.to_date %></time>
+				</li>
+			<% end %>
 		<% else %>
-		<li><%=t(:no_data) %></li>
+			<li class="sl-empty"><%= t(:no_data) %></li>
 		<% end %>
 	</ul>
-	<%=link_to t(:link_more),questions_path,:class=>'more' %>
 </article>

@@ -1,11 +1,8 @@
-<%= form_for new_comment do |f| %>
+<%= form_for new_comment, html: { class: 'sl-comment-form' } do |f| %>
   <%= f.hidden_field :commentable_id, value: new_comment.commentable_id %>
   <%= f.hidden_field :commentable_type, value: new_comment.commentable_type %>
-  <div class="field form-group">
-    <%= f.text_area :body, class: 'form-control' %>
-  </div>
-
-  <div class="field form-group">
-    <%= submit_tag "댓글 작성", style: "float: right" %><br/>
+  <%= f.text_area :body, class: 'form-control', rows: 3, placeholder: '댓글을 남겨주세요' %>
+  <div class="sl-comment-form-actions">
+    <%= button_tag type: 'submit', class: 'btn sl-btn-primary' do %><i class="material-icons">send</i>댓글 작성<% end %>
   </div>
 <% end %>

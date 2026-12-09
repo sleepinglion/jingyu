@@ -1,9 +1,9 @@
 <header>
-  <nav class="navbar navbar-expand-lg" aria-label="주 메뉴">
+  <nav class="navbar navbar-expand-lg sl-navbar" aria-label="주 메뉴">
     <div class="container">
       <!-- 서비스 이름 (왼쪽) -->
       <%# 홈에서만 사이트명을 h1 으로, 하위 페이지는 페이지 제목(page_header)이 h1 %>
-      <%= content_tag(current_page?(root_path) ? :h1 : :div, class: 'site-brand h1') do %><%= link_to t(:service_name), root_path, class: "navbar-brand" %><% end %>
+      <%= content_tag(current_page?(root_path) ? :h1 : :div, class: 'site-brand h1') do %><%= link_to root_path, class: "navbar-brand" do %><%= image_tag '/icon.svg', alt: '', width: 36, height: 36, class: 'brand-logo' %><span class="brand-name"><%= t(:service_name) %></span><% end %><% end %>
 
       <!-- 모바일 토글 버튼 (오른쪽 끝) -->
       <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="메뉴 열기">
@@ -17,7 +17,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="닫기"></button>
         </div>
         <div class="offcanvas-body">
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav ms-auto sl-nav">
             <li <% if params[:controller]=='intro' %>class="active"<% end %>><%=link_to t('activerecord.models.intro'),intro_index_path,class: "nav-link" %></li>
             <li <% if params[:controller]=='galleries' %>class="active"<% end %>><%=link_to t('activerecord.models.gallery') ,galleries_path,class: "nav-link" %></li>
             <li <% if params[:controller]=='blogs' %>class="active"<% end %>><%=link_to t('activerecord.models.blog'),blogs_path,class: "nav-link" %></li>

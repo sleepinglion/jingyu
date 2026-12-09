@@ -1,18 +1,18 @@
 <% breadcrumb :notice,@notice %>
-<article id="sl_notice_show">
-  <div class="slboard_content">
-    <div class="sl_content_header">
-      <h3><%= @notice.title %></h3>
-      <p><%=t(:label_name)%> : <span><%=userName(@notice,10) %></span>&nbsp;&nbsp;&nbsp; <%=t(:label_created_at)%> : <span><%= l(@notice.created_at.to_date, format: :long) %></span></p>
+<article id="sl_notice_show" class="sl-show-page">
+  <div class="sl-post">
+    <div class="sl-post-header">
+      <span class="sl-post-kind"><i class="material-icons">campaign</i><%= t('activerecord.models.notice') %></span>
+      <h2><%= @notice.title %></h2>
+      <div class="sl-meta">
+        <span><i class="material-icons">person</i><%= userName(@notice,10) %></span>
+        <span><i class="material-icons">calendar_today</i><%= l(@notice.created_at.to_date, format: :long) %></span>
+      </div>
     </div>
-    <div class="sl_content_main">
-      <div class="sl_content_text"><%=simple_format @notice.content %></div>
-    </div>
+    <div class="sl-post-body sl_content_text"><%= simple_format @notice.content %></div>
   </div>
-  <div class="row">
-    <div class="btn-group btn-group-lg col-12" role="group" style="margin-top:3rem">
-      <%=link_to t(:link_list),notices_path,{class: 'btn btn-secondary btn-large btn-block'} %>
-    </div>
+  <div class="sl-show-actions">
+    <%= link_to notices_path, class: 'btn sl-btn-outline' do %><i class="material-icons">list</i><%= t(:link_list) %><% end %>
   </div>
 </article>
 <% content_for :json_ld do %>

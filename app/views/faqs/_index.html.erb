@@ -8,9 +8,13 @@
 	<div class="row">
 	<nav class="col-12">
 		<ul id="faqCategoryList" class="nav nav-pills">
-			<% unless @faq_categories.empty? %>
+			<% unless @faq_categories.empty? 	%>
 				<li class="nav-item"><%=link_to t(:all),faqs_path,class: faq_all_class %></li>
 				<% @faq_categories.each do |faq_category|
+					unless faq_category.title.present?
+						next
+					end
+
 					faq_class='nav-link title'
 					if @categoryId.present?
 						if @categoryId==faq_category.id
@@ -32,15 +36,21 @@
 	<article class="col-12">
 		<dl id="faqList">
 			<% unless @faq_count.zero? %>
-			<% @faqs.each do |faq| %>
-			<dt <% if @faq %><% if @faq.id==faq.id %>class="on"<% end %><% end %>>
-				<%= link_to faq_path(faq),{:class=>'title'} do %>
-					<%=truncate(faq.title,:length => 80) %><span><i class="material-icons">add</i></span>
+			<% @faqs.each do |faq|
+				unless faq.title.present?
+					next
+				end
+			%>
+			<% faq_open = @faq.present? && @faq.id==faq.id %>
+			<dt <% if faq_open %>class="on"<% end %>>
+				<%# 펼친 항목을 다시 누르면 목록으로 돌아가 접힘 %>
+				<%= link_to (faq_open ? faqs_path(faq_category_id: @categoryId, page: params[:page]) : faq_path(faq, page: params[:page])),{:class=>'title', 'aria-expanded'=>faq_open.to_s} do %>
+					<%=truncate(faq.title,:length => 80) %><span><i class="material-icons"><%= faq_open ? 'remove' : 'add' %></i></span>
 					<% end %>
 			</dt>
 			<% if(@faq)%>
 			<% if(faq.id==@faq.id) %>
-					<dd><%=simple_format(@faq.content.to_s) %></dd>
+					<dd><%= @faq.content %></dd>
 			<% end %>
 			<% end %>
 
