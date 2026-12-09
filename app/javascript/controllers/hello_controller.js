@@ -6,18 +6,35 @@ export default class extends Controller {
 
     connect() {
         if (this.hasCanvasTarget) {
-            TagCanvas.Start(this.canvasTarget.id, this.tagsTarget.id, {
-                outlineThickness: 1,
-                maxSpeed: 0.05,
-                textFont: null,
-                textColour: null,
-                weight: true,
-                depth: 1,
-                minBrightness: 0.55
-            })
+            this.start()
+            // 테마(라이트/다크)가 정해지거나 바뀌면 단어 색을 다시 읽도록 재시작
+            this.themeObserver = new MutationObserver(() => this.restart())
+            this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] })
         } else {
             this.handleFailure()
         }
+    }
+
+    disconnect() {
+        this.themeObserver?.disconnect()
+        if (this.hasCanvasTarget) TagCanvas.Delete(this.canvasTarget.id)
+    }
+
+    start() {
+        TagCanvas.Start(this.canvasTarget.id, this.tagsTarget.id, {
+            outlineThickness: 1,
+            maxSpeed: 0.05,
+            textFont: null,
+            textColour: null,
+            weight: true,
+            depth: 1,
+            zoom: 0.85
+        })
+    }
+
+    restart() {
+        TagCanvas.Delete(this.canvasTarget.id)
+        this.start()
     }
 
     handleFailure() {

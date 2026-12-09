@@ -41,6 +41,7 @@ ja:
   go_show : '상세'
   go_new : '생성'
 
+  theme_toggle: 'テーマ切替'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'

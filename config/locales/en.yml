@@ -94,6 +94,7 @@ en:
       upload: "업로드"
       delete: "삭제"
 
+  theme_toggle: 'Toggle theme'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'

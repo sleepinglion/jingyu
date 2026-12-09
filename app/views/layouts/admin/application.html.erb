@@ -2,6 +2,10 @@
 <html lang="<%= I18n.locale %>">
 <head>
   <meta charset="utf-8">
+<script>
+	/* 저장된 테마(light/dark)가 없으면 시스템 설정을 따름 — CSS보다 먼저 적용해 깜빡임 방지 */
+	(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}})();
+</script>
   <title><%= t(:service_name) %></title>
   <meta name="description" content="<%= t(:service_name) %>">
   <meta name="author" content="Sleeping-Lion">

@@ -83,6 +83,7 @@ zh-CN:
       upload: "업로드"
       delete: "삭제"
 
+  theme_toggle: '切换主题'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'

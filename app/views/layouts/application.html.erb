@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html lang="<%=I18n.locale %>" data-bs-theme="auto">
+<html lang="<%=I18n.locale %>">
 <head>
 <meta charset="utf-8">
+<script>
+	/* 저장된 테마(light/dark)가 없으면 시스템 설정을 따름 — CSS보다 먼저 적용해 깜빡임 방지 */
+	(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}})();
+</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
 	<%= display_meta_tags(default_meta_tags) %>
 <meta name="author" content="정진규">
 <meta name="format-detection" content="telephone=no">
