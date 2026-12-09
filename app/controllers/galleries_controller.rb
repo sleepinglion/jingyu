@@ -32,7 +32,7 @@ class GalleriesController < ApplicationController
     gallery_category = @gallery_categories.find { |c| c.id == @gallery_category_id }
     @title = [gallery_category&.title, t('activerecord.models.gallery')].compact.join(' - ')
     @meta_description = "#{gallery_category&.title} #{t(:meta_description_gallery)}".strip
-    @meta_image = @gallery.photo.large_thumb.url if @gallery&.photo.present?
+    @meta_image = og_image_url_for(@gallery.photo) if @gallery&.photo.present?
 
     # 첫 번째 카테고리는 /galleries 와 같은 내용이므로 canonical 을 /galleries 로 통일
     if @gallery_category_id == @gallery_categories[0].id && params[:page].to_i <= 1
@@ -54,8 +54,10 @@ class GalleriesController < ApplicationController
 
     if @gallery
       @title = @gallery.title
-      @meta_description = @gallery.content.presence || "#{@gallery.title} - #{t(:meta_description_gallery)}"
-      @meta_image = @gallery.photo.large_thumb.url if @gallery.photo.present?
+      @meta_description = @gallery.content.presence || @gallery.title
+      category_title = @gallery_categories.find { |c| c.id == @gallery_category_id }&.title
+      @meta_description_more = "#{[category_title, @gallery.title].compact.join(' - ')} 사진. #{t(:meta_description_gallery)}"
+      @meta_image = og_image_url_for(@gallery.photo) if @gallery.photo.present?
     end
   end
 

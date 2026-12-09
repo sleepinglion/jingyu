@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
 
   def default_meta_tags
     meta_title       = @title.presence || t(:default_title)
-    meta_description = seo_text(@meta_description).presence || t(:meta_description)
+    meta_description = compose_meta_description.presence || t(:meta_description)
     meta_image       = absolute_seo_url(@meta_image.presence || t(:meta_image))
     canonical        = @meta_url.presence || canonical_url_for_current_page
     og_title         = @og_title.presence || meta_title
@@ -65,6 +65,20 @@ class ApplicationController < ActionController::Base
   end
   helper_method :seo_text
 
+  # 설명이 너무 짧으면(검색 결과 요약으로 부족) 보충 문장(@meta_description_more)을 이어 붙여 80~160자 정도로 만든다
+  META_DESCRIPTION_MIN = 70
+  def compose_meta_description
+    main = seo_text(@meta_description, length: 1000)
+    return seo_text(main) if main.blank? || main.length >= META_DESCRIPTION_MIN
+
+    more = seo_text(@meta_description_more, length: 1000)
+    return main if more.blank?
+    return seo_text(more) if more.start_with?(main) # 본문이 설명으로 시작하는 경우 중복 방지
+
+    joiner = main.match?(/[.!?。…]\z/) ? ' ' : '. '
+    seo_text("#{main}#{joiner}#{more}")
+  end
+
   # 상대경로(/images/..)나 프로토콜 생략 URL(//host/..)을 절대 URL 로 변환
   def absolute_seo_url(url)
     return nil if url.blank?
@@ -76,6 +90,35 @@ class ApplicationController < ActionController::Base
     "#{t(:site_full_url)}/#{url.sub(%r{\A/+}, '')}"
   end
   helper_method :absolute_seo_url
+
+  # og:image 용 URL: 1200x630 og 버전이 있으면 그것을, 아직 없으면(기존 업로드) large_thumb 을 사용
+  # 존재 여부 확인은 fog(Azure) 에서 원격 요청이 되므로 캐시
+  def og_image_url_for(uploader)
+    return nil if uploader.blank?
+    return uploader.large_thumb.url unless uploader.respond_to?(:og)
+
+    og = uploader.og
+    key = "og_image_exists/#{og.path}"
+    exists = Rails.cache.read(key)
+    if exists.nil?
+      exists = begin
+        og.file.present? && og.file.exists?
+      rescue StandardError
+        false
+      end
+      # 있으면 오래, 없으면(아직 생성 전) 짧게 캐시
+      Rails.cache.write(key, exists, expires_in: exists ? 1.day : 10.minutes)
+    end
+    exists ? og.url : uploader.large_thumb.url
+  end
+
+  # 리치텍스트 본문의 첫 번째 이미지 주소
+  def first_image_url_in(content)
+    return nil if content.blank?
+
+    html = content.respond_to?(:body) ? content.body.to_html : content.to_s
+    Nokogiri::HTML.fragment(html).at_css('img[src]')&.[]('src').presence
+  end
 
   def og_locale
     { 'ko' => 'ko_KR', 'en' => 'en_US', 'zh-CN' => 'zh_CN' }[I18n.locale.to_s] || 'ko_KR'

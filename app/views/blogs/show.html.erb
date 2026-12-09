@@ -1,9 +1,10 @@
 <% breadcrumb :blog, @blog %>
+<% @page_heading = t('activerecord.models.blog') %>
 <div id="sl_blog_show" class="sl-show-page">
 	<%= render 'categories' %>
 	<article class="sl-post">
 		<div class="sl-post-header">
-			<h2><%= @blog.title %></h2>
+			<h1><%= @blog.title %></h1>
 			<div class="sl-meta">
 				<span><i class="material-icons">person</i><%= render :partial => 'users/data', :locals => { :user => @blog.user } %></span>
 				<span><i class="material-icons">calendar_today</i><%= l(@blog.created_at.to_date, format: :long) %></span>

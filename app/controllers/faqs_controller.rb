@@ -36,7 +36,9 @@ class FaqsController < ApplicationController
   # GET /faqs/1.json
   def show
     @title = @faq.title
-    @meta_description = @faq.content.present? ? @faq.content.to_plain_text.squish.truncate(160) : t(:meta_description_faq)
+    # 질문과 답변을 함께 넣어 검색 결과 요약이 자연스럽게
+    @meta_description = @faq.content.present? ? "Q. #{@faq.title} A. #{@faq.content.to_plain_text.squish}" : @faq.title
+    @meta_description_more = t(:meta_description_faq)
 
     condition={enable: true}
 

@@ -33,11 +33,16 @@ class BlogsController < ApplicationController
     @blog_categories = BlogCategory.where(enable: true)
 
     @meta_description = @blog.description.presence || @blog.content.presence || t(:meta_description_blog)
+    @meta_description_more = @blog.content.presence || t(:meta_description_blog)
     @title = @blog.title
     @meta_type = 'article'
     @meta_published_at = @blog.created_at
     @meta_modified_at = @blog.updated_at
-    @meta_image = @blog.blog_picture.picture.large_thumb.url if @blog.blog_picture&.picture.present?
+    @meta_image = if @blog.blog_picture&.picture.present?
+                    og_image_url_for(@blog.blog_picture.picture)
+                  else
+                    first_image_url_in(@blog.content)
+                  end
 
     @blog_category = @blog.blog_category
 

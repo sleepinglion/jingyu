@@ -1,15 +1,16 @@
 <% breadcrumb :notice,@notice %>
+<% @page_heading = t('activerecord.models.notice') %>
 <article id="sl_notice_show" class="sl-show-page">
   <div class="sl-post">
     <div class="sl-post-header">
       <span class="sl-post-kind"><i class="material-icons">campaign</i><%= t('activerecord.models.notice') %></span>
-      <h2><%= @notice.title %></h2>
+      <h1><%= @notice.title %></h1>
       <div class="sl-meta">
         <span><i class="material-icons">person</i><%= userName(@notice,10) %></span>
         <span><i class="material-icons">calendar_today</i><%= l(@notice.created_at.to_date, format: :long) %></span>
       </div>
     </div>
-    <div class="sl-post-body sl_content_text"><%= simple_format @notice.content %></div>
+    <div class="sl-post-body sl_content_text"><%= simple_format @notice.content.to_s.strip %></div>
   </div>
   <div class="sl-show-actions">
     <%= link_to notices_path, class: 'btn sl-btn-outline' do %><i class="material-icons">list</i><%= t(:link_list) %><% end %>

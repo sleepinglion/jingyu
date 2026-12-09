@@ -57,10 +57,8 @@
 					<div class="carousel-item<% if index.zero? %> active<% end %>">
 						<% gallery.each_with_index do |gallery,index2| %>
 							<% if(index2>=5) then g_class=' nm' else g_class='' end %>
-							<%= link_to image_tag('/images/ajax-loader.gif',:alt=>gallery.title,:'data-gallery-target'=>"galleryImage",:'data-original'=>gallery.photo.medium_thumb.url,:'data-date'=>get_dt_format(gallery.created_at.to_date),:class=>'lazyload'),gallery_path(gallery),:class=>"#{g_class}" %>
-							<noscript>
-								<%= link_to image_tag(gallery.photo.medium_thumb.url,:alt=>gallery.title),gallery_path(gallery),:title=>gallery.title %><% if gallery.id==gallery.id %><span class="none"><%= gallery.photo.small_thumb.url %></span><% end %>
-							</noscript>
+							<%# 실제 이미지를 src 에 바로 넣고 브라우저 기본 lazy 로딩 사용 (크롤러가 썸네일을 볼 수 있도록) %>
+							<%= link_to image_tag(gallery.photo.medium_thumb.url, alt: gallery.title, loading: 'lazy', decoding: 'async', 'data-gallery-target': "galleryImage", 'data-date': get_dt_format(gallery.created_at.to_date)), gallery_path(gallery), class: g_class.strip.presence, title: gallery.title %>
 						<% end %>
 					</div>
 				<% end %>

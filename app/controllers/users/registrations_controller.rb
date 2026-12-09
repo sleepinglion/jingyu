@@ -1,4 +1,5 @@
 class Users::RegistrationsController < Devise::RegistrationsController
+  before_action { @title = %w[new create].include?(action_name) ? t(:new_user) : '회원정보' }
 
   def index
     @users = User.order('id desc').page(params[:page]).per(10)

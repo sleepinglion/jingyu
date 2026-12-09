@@ -17,9 +17,15 @@ class CommentsController < ApplicationController
 
   def destroy
     @comment = Comment.find_by(id: params[:id])
+
+    # 본인 댓글 또는 관리자만 삭제 가능
+    unless @comment && (@comment.user_id == current_user.id || current_user.admin?)
+      return redirect_back(fallback_location: root_path, alert: '삭제 권한이 없습니다.')
+    end
+
     @comment.delete
     respond_to do |format|
-      format.html { redirect_to(request.referrer, :notice => '댓글이 삭제되었습니다.')}
+      format.html { redirect_back(fallback_location: root_path, notice: '댓글이 삭제되었습니다.') }
       format.js
     end
   end

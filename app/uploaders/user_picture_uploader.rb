@@ -85,7 +85,12 @@ class UserPictureUploader < CarrierWave::Uploader::Base
                              .gsub(/[^a-zA-Z0-9_-]/, "_")
                              .downcase
 
-                         "#{normalized}_#{secure_token}#{ext}"
+                         # 이미 저장된 파일(이름 끝에 토큰 _16자리hex)을 다시 처리할 때(recreate_versions!)는 토큰을 또 붙이지 않음
+                         if normalized.match?(/_[0-9a-f]{16}\z/)
+                           "#{normalized}#{ext}"
+                         else
+                           "#{normalized}_#{secure_token}#{ext}"
+                         end
                        end
   end
 

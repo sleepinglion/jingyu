@@ -1,15 +1,16 @@
 <% breadcrumb :question, @question %>
+<% @page_heading = t('activerecord.models.question') %>
 <div id="question_show" class="sl-show-page">
 	<article class="sl-post">
 		<div class="sl-post-header">
 			<span class="sl-post-kind"><i class="material-icons">help_outline</i>Q</span>
-			<h2><%= @question.title %></h2>
+			<h1><%= @question.title %></h1>
 			<div class="sl-meta">
 				<span><i class="material-icons">person</i><%= userName(@question,10) %></span>
 				<span><i class="material-icons">calendar_today</i><%= l(@question.created_at.to_date, format: :long) %></span>
 			</div>
 		</div>
-		<div class="sl-post-body sl_content_text"><%= simple_format(@question.content.to_s) %></div>
+		<div class="sl-post-body sl_content_text"><%= simple_format(@question.content.to_s.strip) %></div>
 	</article>
 
 	<%= render partial: "comments/templete", locals: {commentable: @question, new_comment: @comment} %>

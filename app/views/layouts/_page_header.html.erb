@@ -1,7 +1,12 @@
 <div class="row">
 	<div class="col-12">
 		<div class="page-header">
-			<h1 class="h2"><span><%= @title.presence || t(:application_name) %></span></h1>
+			<%# 상세 페이지는 본문 제목이 h1 이므로 여기서는 게시판 이름을 일반 텍스트로 표시 (@page_heading) %>
+			<% if @page_heading.present? %>
+				<p class="h2 page-title"><span><%= @page_heading %></span></p>
+			<% else %>
+				<h1 class="h2 page-title"><span><%= @title.presence || t(:application_name) %></span></h1>
+			<% end %>
 			<% breadcrumbs.tap do |links| %>
 				<% if links.any? %>
 					<nav aria-label="breadcrumb">

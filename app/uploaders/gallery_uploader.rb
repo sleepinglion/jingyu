@@ -65,10 +65,35 @@ class GalleryUploader < CarrierWave::Uploader::Base
     end
   end
 
+  # SNS 공유 미리보기(og:image)용 1200x630
+  version :og do
+    process :resize_to_og
+    process convert: "webp"
+
+    def full_filename(filename)
+      "#{File.basename('og_'+filename, '.*')}.webp"
+    end
+  end
+
   # Add a white list of extensions which are allowed to be uploaded.
   # For images you might use something like this:
   def extension_white_list
     %w[jpg jpeg png gif webp heic heif]
+  end
+
+  # og:image 용 1200x630
+  # - 가로 사진: 꽉 채워 가운데 기준으로 자름
+  # - 세로/정사각 사진: 자르면 얼굴이 잘리기 쉬우므로 사진 전체를 가운데에 두고, 양옆은 같은 사진을 흐리게 깔아 채움
+  def resize_to_og(width = 1200, height = 630)
+    manipulate! do |img|
+      if img.columns.to_f / img.rows >= 1.4
+        img.resize_to_fill(width, height)
+      else
+        background = img.resize_to_fill(width, height).blur_image(0, 24).modulate(0.85)
+        foreground = img.resize_to_fit(width, height)
+        background.composite(foreground, ::Magick::CenterGravity, ::Magick::OverCompositeOp)
+      end
+    end
   end
 
   def filename
@@ -85,7 +110,12 @@ class GalleryUploader < CarrierWave::Uploader::Base
                              .gsub(/[^a-zA-Z0-9_-]/, "_")
                              .downcase
 
-                         "#{normalized}_#{secure_token}#{ext}"
+                         # 이미 저장된 파일(이름 끝에 토큰 _16자리hex)을 다시 처리할 때(recreate_versions!)는 토큰을 또 붙이지 않음
+                         if normalized.match?(/_[0-9a-f]{16}\z/)
+                           "#{normalized}#{ext}"
+                         else
+                           "#{normalized}_#{secure_token}#{ext}"
+                         end
                        end
   end
 

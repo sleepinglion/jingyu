@@ -24,6 +24,7 @@ class GuestBooksController < ApplicationController
   def show
     @title = @guest_book.title
     @meta_description = @guest_book.content.presence || t(:meta_description_guest_book)
+    @meta_description_more = t(:meta_description_guest_book)
     @comment  = Comment.build_from(@guest_book, current_user, "")
 
     respond_to do |format|

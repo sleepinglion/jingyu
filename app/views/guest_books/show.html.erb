@@ -1,8 +1,9 @@
 <% breadcrumb :guest_book, @guest_book %>
+<% @page_heading = t('activerecord.models.guest_book') %>
 <section id="guest_book_show" class="sl-show-page">
 	<article class="sl-post">
 		<div class="sl-post-header">
-			<h2><%= @guest_book.title %></h2>
+			<h1><%= @guest_book.title %></h1>
 			<div class="sl-meta">
 				<span><i class="material-icons">person</i><%= userName(@guest_book,10) %></span>
 				<span><i class="material-icons">calendar_today</i><%= l(@guest_book.created_at.to_date, format: :long) %></span>

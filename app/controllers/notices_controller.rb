@@ -14,6 +14,7 @@ class NoticesController < ApplicationController
   def show
     @title = @notice.title
     @meta_description = @notice.content.presence || t(:meta_description)
+    @meta_description_more = t(:meta_description)
     @meta_type = 'article'
     @meta_published_at = @notice.created_at
     @meta_modified_at = @notice.updated_at
