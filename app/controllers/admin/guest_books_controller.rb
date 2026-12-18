@@ -43,13 +43,14 @@ class Admin::GuestBooksController < Admin::AdminController
   # POST /guest_books.json
   def create
     @guest_book = GuestBook.new(guest_book_params)
+    @guest_book.user_id = current_admin.id
 
     respond_to do |format|
       if @guest_book.save
         format.html { redirect_to admin_guest_book_path(@guest_book), notice: @controller_name +t(:message_success_create)}
-        format.json { render :json => @guest_book, :status => :created, :location => @admin_guest_book }
+        format.json { render :json => @guest_book, :status => :created, :location => @guest_book }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", status: :unprocessable_entity }
         format.json { render :json => @guest_book.errors, :status => :unprocessable_entity }
       end
     end
@@ -59,11 +60,11 @@ class Admin::GuestBooksController < Admin::AdminController
   # PUT /guest_books/1.json
   def update
     respond_to do |format|
-      if @guest_book.update_attributes(guest_book_params)
+      if @guest_book.update(guest_book_params)
         format.html { redirect_to admin_guest_book_path(@guest_book), notice: @controller_name +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        format.html { render :action => "edit", status: :unprocessable_entity }
         format.json { render :json => @guest_book.errors, :status => :unprocessable_entity }
       end
     end
@@ -88,6 +89,6 @@ class Admin::GuestBooksController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def guest_book_params
-    params.require(:guest_book).permit(:id,:name,:password,:count,:title,guest_book_content_attributes: [:id,:content],guest_book_comment_attributes: [:id,:content]).merge(user_id: current_admin.id)
+    params.require(:guest_book).permit(:title, :count, :enable, :content)
   end
 end

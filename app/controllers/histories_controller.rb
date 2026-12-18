@@ -1,25 +1,15 @@
 class HistoriesController < ApplicationController
   before_action :authenticate_user!, :except => [:index,:show]
-  before_action :set_history, only: [:show, :edit, :update, :destroy]
+  before_action -> { authorize! :manage, History }, except: [:index, :show]
+  before_action :set_history, only: [:edit, :update, :destroy]
 
-  # GET /histories
-  # GET /histories.json
+  # 연혁은 소개 페이지에서 보여주므로 목록/상세 주소는 소개로 이동
   def index
-    @histories = History.order(@menu_setting.order).page(params[:page]).per(@menu_setting.per)
-
-    respond_to do |format|
-      format.html # index.html.erb
-      format.json { render json: @histories }
-    end
+    redirect_to intro_index_path, status: :moved_permanently
   end
 
-  # GET /histories/1
-  # GET /histories/1.json
   def show
-    respond_to do |format|
-      format.html # show.html.erb
-      format.json { render json: @history }
-    end
+    redirect_to intro_index_path, status: :moved_permanently
   end
 
   # GET /histories/new
@@ -41,13 +31,14 @@ class HistoriesController < ApplicationController
   # POST /histories.json
   def create
     @history = History.new(history_params)
+    @history.user_id = current_user.id
 
     respond_to do |format|
       if @history.save
-        format.html { redirect_to histories_path, :notice=> @controller_name +t(:message_success_create)}
+        format.html { redirect_to intro_index_path, :notice=> @controller_name +t(:message_success_create)}
         format.json { render json: @history, status: :created, location: @history }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_entity }
         format.json { render json: @history.errors, status: :unprocessable_entity }
       end
     end
@@ -57,11 +48,11 @@ class HistoriesController < ApplicationController
   # PUT /histories/1.json
   def update
     respond_to do |format|
-      if @history.update_attributes(history_params)
-        format.html { redirect_to histories_path, :notice=> @controller_name +t(:message_success_update)}
+      if @history.update(history_params)
+        format.html { redirect_to intro_index_path, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_entity }
         format.json { render json: @history.errors, status: :unprocessable_entity }
       end
     end
@@ -73,7 +64,7 @@ class HistoriesController < ApplicationController
     @history.destroy
 
     respond_to do |format|
-      format.html { redirect_to histories_path }
+      format.html { redirect_to intro_index_path }
       format.json { head :no_content }
     end
   end
@@ -81,7 +72,7 @@ class HistoriesController < ApplicationController
   private
   # Use callbacks to share common setup or constraints between actions.
   def set_history
-    @history = Histro.find(params[:id])
+    @history = History.find(params[:id])
   end
 
   # Never trust parameters from the scary internet, only allow the white list through.

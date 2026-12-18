@@ -6,12 +6,16 @@ class ApplicationController < ActionController::Base
   helper_method :default_meta_tags, :seo_noindex?
 
   def before_init
+    # 저장/수정 완료 메시지에 쓰는 게시판 이름
+    @controller_name ||= t("activerecord.models.#{controller_name.singularize}", default: '')
     @aside_blog_categories = BlogCategory.where(enable: true)
     @tags = Blog.tag_counts_on(:tags, limit: 20, order: "taggings_count desc")
   end
 
   def default_meta_tags
     meta_title       = @title.presence || t(:default_title)
+    # 2페이지부터는 제목이 1페이지와 겹치지 않도록 페이지 번호를 붙임
+    meta_title       = "#{meta_title} (#{params[:page].to_i}페이지)" if action_name == 'index' && params[:page].to_i > 1
     meta_description = compose_meta_description.presence || t(:meta_description)
     meta_image       = absolute_seo_url(@meta_image.presence || t(:meta_image))
     canonical        = @meta_url.presence || canonical_url_for_current_page
@@ -221,7 +225,16 @@ class ApplicationController < ActionController::Base
   end
 
   rescue_from CanCan::AccessDenied do |exception|
-    redirect_to new_user_session_path, :notice => t(:login_first)
+    respond_to do |format|
+      format.html do
+        if user_signed_in?
+          redirect_to root_path, alert: t(:no_permission)
+        else
+          redirect_to new_user_session_path, notice: t(:login_first)
+        end
+      end
+      format.any { head :forbidden }
+    end
   end
 
   def verify_turnstile
@@ -237,6 +250,16 @@ class ApplicationController < ActionController::Base
 
     json = JSON.parse(response.body)
     json["success"] == true
+  end
+
+  # 숨김(enable=false) 글은 관리자 외에는 404
+  def ensure_visible!(record)
+    raise ActiveRecord::RecordNotFound unless record.enable || admin_signed_in?
+  end
+
+  # 범위를 벗어난 페이지(?page=999)는 빈 목록 대신 404
+  def ensure_page_exists!(records)
+    raise ActiveRecord::RecordNotFound if params[:page].to_i > 1 && records.empty?
   end
 
   def admin_signed_in?

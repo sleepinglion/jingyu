@@ -9,7 +9,7 @@
   </p>
 	<p>
   	<b><%=t(:content,scope:[:activerecord,:attributes,:guest_book]) %></b>
-		<%= simple_format(@guest_book.content) %>
+		<%= @guest_book.content %>
 	</p>
 	<p>
 		<b><%=t(:enable,scope:[:activerecord,:attributes,:guest_book]) %></b>
@@ -21,7 +21,7 @@
   </p>
   <p>
   	<b><%=t(:label_updated_at) %></b>
-  	<%= @guest_book.created_at %>
+  	<%= @guest_book.updated_at %>
   </p>
 </div>
 <% if can? :update, @guest_book %>

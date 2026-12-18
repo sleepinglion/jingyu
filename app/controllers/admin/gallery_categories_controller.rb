@@ -49,7 +49,7 @@ class Admin::GalleryCategoriesController < Admin::AdminController
         format.html { redirect_to admin_gallery_category_path(@gallery_category), notice: @controller_name +t(:message_success_create)}
         format.json { render :json => @gallery_category, :status => :created, :location => @gallery_category }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", status: :unprocessable_entity }
         format.json { render :json => @gallery_category.errors, :status => :unprocessable_entity }
       end
     end
@@ -63,7 +63,7 @@ class Admin::GalleryCategoriesController < Admin::AdminController
         format.html { redirect_to admin_gallery_category_path(@gallery_category), notice: @controller_name +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        format.html { render :action => "edit", status: :unprocessable_entity }
         format.json { render :json => @gallery_category.errors, :status => :unprocessable_entity }
       end
     end

@@ -1,6 +1,9 @@
 class GalleriesController < ApplicationController
   before_action :authenticate_user!, :except => [:index, :show]
   before_action :set_gallery, only: [:show, :edit, :update, :destroy]
+  before_action -> { authorize! :create, Gallery }, only: [:new, :create]
+  before_action -> { authorize! :update, @gallery }, only: [:edit, :update]
+  before_action -> { authorize! :destroy, @gallery }, only: [:destroy]
 
   def initialize(*params)
     super(*params)
@@ -12,7 +15,7 @@ class GalleriesController < ApplicationController
   # GET /galleries
   # GET /galleries.json
   def index
-    @gallery_categories = GalleryCategory.all
+    @gallery_categories = GalleryCategory.where(enable: true).order(:id)
 
     if (params[:gallery_category_id])
       @gallery_category_id = params[:gallery_category_id].to_i
@@ -20,10 +23,12 @@ class GalleriesController < ApplicationController
       @gallery_category_id = @gallery_categories[0].id
     end
 
-    @galleries = Gallery.where(:gallery_category_id => @gallery_category_id).order(:id => 'desc').page(params[:page]).per(30)
+    @galleries = Gallery.where(enable: true, :gallery_category_id => @gallery_category_id).order(:id => 'desc').page(params[:page]).per(30)
+    ensure_page_exists!(@galleries)
 
     if (params[:id])
       @gallery = Gallery.find(params[:id])
+      ensure_visible!(@gallery)
     else
       @gallery = @galleries[0]
     end
@@ -35,8 +40,9 @@ class GalleriesController < ApplicationController
     @meta_image = og_image_url_for(@gallery.photo) if @gallery&.photo.present?
 
     # 첫 번째 카테고리는 /galleries 와 같은 내용이므로 canonical 을 /galleries 로 통일
-    if @gallery_category_id == @gallery_categories[0].id && params[:page].to_i <= 1
-      @meta_url = "#{t(:site_full_url)}#{galleries_path}"
+    if @gallery_category_id == @gallery_categories[0].id
+      page = params[:page].to_i
+      @meta_url = "#{t(:site_full_url)}#{galleries_path(page: (page if page > 1))}"
     end
 
     respond_to do |format|
@@ -48,9 +54,10 @@ class GalleriesController < ApplicationController
   # GET /galleries/1
   # GET /galleries/1.json
   def show
-    @gallery_categories = GalleryCategory.all
+    ensure_visible!(@gallery)
+    @gallery_categories = GalleryCategory.where(enable: true).order(:id)
     @gallery_category_id = @gallery.gallery_category_id
-    @galleries = Gallery.where(:gallery_category_id => @gallery_category_id).order(:id => 'desc').page(params[:page]).per(30)
+    @galleries = Gallery.where(enable: true, :gallery_category_id => @gallery_category_id).order(:id => 'desc').page(params[:page]).per(30)
 
     if @gallery
       @title = @gallery.title
@@ -92,7 +99,7 @@ class GalleriesController < ApplicationController
         format.html { redirect_to gallery_url(@gallery), :notice => @controller_name + t(:message_success_create) }
         format.json { render :json => @gallery, :status => :created, :location => @gallery }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", status: :unprocessable_entity }
         format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
       end
     end
@@ -102,11 +109,11 @@ class GalleriesController < ApplicationController
   # PUT /galleries/1.json
   def update
     respond_to do |format|
-      if @gallery.update_attributes(gallery_params)
+      if @gallery.update(gallery_params)
         format.html { redirect_to gallery_url(@gallery), :notice => @controller_name + t(:message_success_update) }
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        format.html { render :action => "edit", status: :unprocessable_entity }
         format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
       end
     end
@@ -132,6 +139,6 @@ class GalleriesController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def gallery_params
-    params.require(:gallery).permit(:id, :gallery_category_id, :title, :photo, :photo_cache, :content).merge(user_id: current_user.id)
+    params.require(:gallery).permit(:id, :gallery_category_id, :title, :photo, :photo_cache, :content, :location, :tag_list)
   end
 end

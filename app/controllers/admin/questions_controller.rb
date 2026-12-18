@@ -20,7 +20,7 @@ class Admin::QuestionsController < Admin::AdminController
   def show
     respond_to do |format|
       format.html # show.html.erb
-      format.json { render :json => @question_answers }
+      format.json { render :json => @question }
     end
   end
 
@@ -43,13 +43,14 @@ class Admin::QuestionsController < Admin::AdminController
   # POST /admin/questions.json
   def create
     @question = Question.new(question_params)
+    @question.user_id = current_admin.id
 
     respond_to do |format|
       if @question.save
         format.html { redirect_to admin_question_path(@question), notice: @controller_name +t(:message_success_create)}
         format.json { render :json => @question, :status => :created, :location => @question }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", status: :unprocessable_entity }
         format.json { render :json => @question.errors, :status => :unprocessable_entity }
       end
     end
@@ -60,10 +61,10 @@ class Admin::QuestionsController < Admin::AdminController
   def update
     respond_to do |format|
       if @question.update(question_params)
-        format.html { redirect_to @question, notice: @controller_name +t(:message_success_update)}
+        format.html { redirect_to admin_question_path(@question), notice: @controller_name +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        format.html { render :action => "edit", status: :unprocessable_entity }
         format.json { render :json => @question.errors, :status => :unprocessable_entity }
       end
     end
@@ -74,7 +75,7 @@ class Admin::QuestionsController < Admin::AdminController
   def destroy
     @question.destroy
     respond_to do |format|
-      format.html { redirect_to admin_admin_questions_url }
+      format.html { redirect_to admin_questions_url }
       format.json { head :no_content }
     end
   end
@@ -87,6 +88,6 @@ class Admin::QuestionsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def question_params
-    params.require(:question).permit(:id,:title,:count,question_content_attributes: [:id,:content]).merge(user_id: current_admin.id)
+    params.require(:question).permit(:title, :count, :secret, :enable, :content)
   end
 end

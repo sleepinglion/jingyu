@@ -2,6 +2,14 @@ class Admin::AdminController < ApplicationController
     before_action :authenticate_admin!
     load_and_authorize_resource
 
+    # PATCH /admin/:resources/:id/enable  (JSON: { enable: true|false })
+    def enable
+        record = controller_name.classify.constantize.find(params[:id])
+        authorize! :update, record
+        record.update_column(:enable, ActiveModel::Type::Boolean.new.cast(params[:enable]))
+        render json: { id: record.id, enable: record.enable }
+    end
+
     def resource_name
         :admin
     end

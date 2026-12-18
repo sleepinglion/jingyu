@@ -26,7 +26,7 @@
 <div class="form-group">
 	<%= f.label :photo,:class=>'control-label' %>
 		<% if @gallery.photo? %>
-		<%= image_tag(@gallery.photo.small_thumb) %>
+		<%= image_tag(@gallery.photo.small_thumb.url) %>
 		<% end %>
 		<%= f.file_field :photo %>
 		<%= f.hidden_field :photo_cache %>

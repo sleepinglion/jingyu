@@ -1,30 +1,11 @@
+# 카테고리는 FAQ 목록에서 보여주므로 별도 화면 없이 FAQ 로 이동
 class FaqCategoriesController < ApplicationController
-  before_action :authenticate_user!, :except => [:index,:show]
-  before_action :set_faq_category, only: [:show]
-
-  # GET /faq_categories
-  # GET /faq_categories.json
   def index
-    @faq_categories = FaqCategory.order('id desc').page(params[:page]).per(10)
-
-    respond_to do |format|
-      format.html # _slide.html.erb
-      format.json { render json: @faq_categories }
-    end
+    redirect_to faqs_path, status: :moved_permanently
   end
 
-  # GET /faq_categories/1
-  # GET /faq_categories/1.json
   def show
-    respond_to do |format|
-      format.html # _show.html.erb
-      format.json { render json: @faq_category }
-    end
+    faq_category = FaqCategory.find(params[:id])
+    redirect_to faqs_path(faq_category_id: faq_category.id), status: :moved_permanently
   end
-
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_faq_category
-      @faq_category = FaqCategory.find(params[:id])
-    end
 end

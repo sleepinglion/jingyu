@@ -38,17 +38,13 @@
       <% @questions.each_with_index do |question,index| %>
         <tr>
           <td>
-            <div class="form-check form-switch">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="notice_display<%= index %>"
-                value="<%= question.id %>"
-                <% if question.enable %> checked <% end %>
-              >
-              <label class="form-check-label" for="notice_display<%= index %>">
-                <% if question.enable %> <%= t(:display) %> <% else %> <%= t(:hidden) %> <% end %>
-              </label>
+            <div class="form-check form-switch" data-controller="enable-toggle"
+                 data-enable-toggle-url-value="<%= enable_admin_question_path(question) %>"
+                 data-enable-toggle-on-text-value="<%= t(:display) %>"
+                 data-enable-toggle-off-text-value="<%= t(:hidden) %>">
+              <input class="form-check-input" type="checkbox" id="question_enable_<%= question.id %>"
+                     data-enable-toggle-target="input" data-action="change->enable-toggle#toggle"<% if question.enable %> checked<% end %>>
+              <label class="form-check-label" for="question_enable_<%= question.id %>" data-enable-toggle-target="label"><%= question.enable ? t(:display) : t(:hidden) %></label>
             </div>
           </td>
           <td><%= link_to question.title,admin_question_path(question) %></td>

@@ -9,13 +9,13 @@
 						<h2 class="sl-list-title">
 							<% if question.secret? %>
 								<i class="material-icons sl-lock" title="비밀글">lock</i>
-								<% if question.user == current_user %><%= link_to question.title, question %><% else %><span class="text-muted">비밀글입니다.</span><% end %>
+								<% if can? :show, question %><%= link_to question.title, question %><% else %><span class="text-muted">비밀글입니다.</span><% end %>
 							<% else %>
 								<%= link_to question.title, question %>
 							<% end %>
 						</h2>
 						<div class="sl-meta">
-							<span><i class="material-icons">person</i><%= question.user.nickname %></span>
+							<span><i class="material-icons">person</i><%= userName(question,10) %></span>
 							<span><i class="material-icons">schedule</i><%= time_ago_in_words question.created_at.to_date %></span>
 							<span><i class="material-icons">visibility</i><%= question.count + question.impressionist_count(:filter=>:ip_address) %></span>
 						</div>

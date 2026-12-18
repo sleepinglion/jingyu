@@ -4,7 +4,7 @@
     <div class="sl-profile">
       <div class="sl-profile-photo">
         <%= link_to '/images/intro_large.jpg', title: '허허허허', "data-fancybox": "gallery" do %>
-          <%= image_tag('/images/jeong-jingyu-profile.webp', loading: 'lazy', alt: '정진규') %>
+          <%= image_tag('/images/jeong-jingyu-profile.webp', fetchpriority: 'high', alt: '정진규') %>
           <span class="sl-profile-zoom"><i class="material-icons">zoom_in</i></span>
         <% end %>
       </div>

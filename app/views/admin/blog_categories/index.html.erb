@@ -36,17 +36,13 @@
 			<% @blog_categories.each do |blog_category,index| %>
 				<tr>
 					<td>
-						<div class="form-check form-switch">
-							<input
-								class="form-check-input"
-								type="checkbox"
-								id="notice_display<%= index %>"
-								value="<%= blog_category.id %>"
-								<% if blog_category.enable %> checked <% end %>
-							>
-							<label class="form-check-label" for="notice_display<%= index %>">
-								<% if blog_category.enable %> <%= t(:display) %> <% else %> <%= t(:hidden) %> <% end %>
-							</label>
+						<div class="form-check form-switch" data-controller="enable-toggle"
+						     data-enable-toggle-url-value="<%= enable_admin_blog_category_path(blog_category) %>"
+						     data-enable-toggle-on-text-value="<%= t(:display) %>"
+						     data-enable-toggle-off-text-value="<%= t(:hidden) %>">
+						  <input class="form-check-input" type="checkbox" id="blog_category_enable_<%= blog_category.id %>"
+						         data-enable-toggle-target="input" data-action="change->enable-toggle#toggle"<% if blog_category.enable %> checked<% end %>>
+						  <label class="form-check-label" for="blog_category_enable_<%= blog_category.id %>" data-enable-toggle-target="label"><%= blog_category.enable ? t(:display) : t(:hidden) %></label>
 						</div>
 					</td>
 					<td><%= link_to blog_category.title,admin_blog_category_path(blog_category) %></td>

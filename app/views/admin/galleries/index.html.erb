@@ -64,17 +64,13 @@
 			<% @galleries.each_with_index do |gallery,index| %>
 				<tr>
 					<td>
-						<div class="form-check form-switch">
-							<input
-								class="form-check-input"
-								type="checkbox"
-								id="notice_display<%= index %>"
-								value="<%= gallery.id %>"
-								<% if gallery.enable %> checked <% end %>
-							>
-							<label class="form-check-label" for="notice_display<%= index %>">
-								<% if gallery.enable %> <%= t(:display) %> <% else %> <%= t(:hidden) %> <% end %>
-							</label>
+						<div class="form-check form-switch" data-controller="enable-toggle"
+						     data-enable-toggle-url-value="<%= enable_admin_gallery_path(gallery) %>"
+						     data-enable-toggle-on-text-value="<%= t(:display) %>"
+						     data-enable-toggle-off-text-value="<%= t(:hidden) %>">
+						  <input class="form-check-input" type="checkbox" id="gallery_enable_<%= gallery.id %>"
+						         data-enable-toggle-target="input" data-action="change->enable-toggle#toggle"<% if gallery.enable %> checked<% end %>>
+						  <label class="form-check-label" for="gallery_enable_<%= gallery.id %>" data-enable-toggle-target="label"><%= gallery.enable ? t(:display) : t(:hidden) %></label>
 						</div>
 					</td>
 					<td><%= link_to gallery.title,admin_gallery_path(gallery) %></td>

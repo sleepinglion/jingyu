@@ -1,6 +1,9 @@
 class BlogsController < ApplicationController
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_blog, only: [:show, :edit, :update, :destroy]
+  before_action -> { authorize! :create, Blog }, only: [:new, :create]
+  before_action -> { authorize! :update, @blog }, only: [:edit, :update]
+  before_action -> { authorize! :destroy, @blog }, only: [:destroy]
 
   # GET /blogs
   # GET /blogs.json
@@ -11,12 +14,14 @@ class BlogsController < ApplicationController
       @blog_category = BlogCategory.find(params[:blog_category_id])
       @title = "#{@blog_category.title} - #{t('activerecord.models.blog')}"
       @meta_description = "#{@blog_category.title} 카테고리 글 목록입니다. #{t(:meta_description_blog)}"
-      @blogs = Blog.where(blog_category_id: @blog_category.id).order(id: :desc).page(params[:page]).per(15)
+      @blogs = Blog.where(enable: true, blog_category_id: @blog_category.id).order(id: :desc).page(params[:page]).per(15)
     else
       @title = t('activerecord.models.blog')
       @meta_description = t(:meta_description_blog)
-      @blogs = Blog.order(id: :desc).page(params[:page]).per(15)
+      @blogs = Blog.where(enable: true).order(id: :desc).page(params[:page]).per(15)
     end
+
+    ensure_page_exists!(@blogs)
 
     @template = '/blogs/index_default'
 
@@ -29,6 +34,7 @@ class BlogsController < ApplicationController
   # GET /blogs/1
   # GET /blogs/1.json
   def show
+    ensure_visible!(@blog)
     @comment  = Comment.build_from(@blog, current_user, "")
     @blog_categories = BlogCategory.where(enable: true)
 
@@ -46,7 +52,7 @@ class BlogsController < ApplicationController
 
     @blog_category = @blog.blog_category
 
-    @related_blogs = Blog.joins(:tags)
+    @related_blogs = Blog.where(enable: true).joins(:tags)
                          .where(tags: { id: @blog.tags.ids })
                          .where.not(id: @blog.id)
                          .distinct
@@ -77,13 +83,14 @@ class BlogsController < ApplicationController
   # POST /blogs.json
   def create
     @blog = Blog.new(blog_params)
+    @blog.user_id = current_user.id
 
     respond_to do |format|
       if @blog.save
         format.html { redirect_to @blog, notice: @controller_name +t(:message_success_create)}
         format.json { render action: 'show', status: :created, location: @blog }
       else
-        format.html { render action: 'new' }
+        format.html { render action: 'new', status: :unprocessable_entity }
         format.json { render json: @blog.errors, status: :unprocessable_entity }
       end
     end
@@ -97,7 +104,7 @@ class BlogsController < ApplicationController
         format.html { redirect_to @blog, notice: @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: 'edit' }
+        format.html { render action: 'edit', status: :unprocessable_entity }
         format.json { render json: @blog.errors, status: :unprocessable_entity }
       end
     end
@@ -122,6 +129,6 @@ class BlogsController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def blog_params
-    params.require(:blog).permit(:blog_category_id, :title, :description, :tag_list, :content).merge(user_id: current_user.id)
+    params.require(:blog).permit(:blog_category_id, :title, :description, :tag_list, :content)
   end
 end

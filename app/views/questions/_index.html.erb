@@ -8,7 +8,7 @@
 			<% @questions.each do |question| %>
 				<li>
 					<span class="sl-name"><%= userName(question,7) %></span>
-					<%= link_to question.title, question, class: 'sl-title' %>
+					<% if can? :show, question %><%= link_to question.title, question, class: 'sl-title' %><% else %><span class="sl-title text-muted">비밀글입니다.</span><% end %>
 					<time class="sl-date" datetime="<%= question.created_at.iso8601 %>"><%= time_ago_in_words question.created_at.to_date %></time>
 				</li>
 			<% end %>

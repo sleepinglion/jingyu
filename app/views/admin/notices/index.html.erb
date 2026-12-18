@@ -1,35 +1,9 @@
-<%
-	a_class='nav-link'
-	unless @blog_category.present?
-		a_class+=' active'
-	end
-%>
 <div class="col-12">
-	<nav class="sub-nav">
-		<ul class="nav nav-pills">
-			<li class="nav-item"><%= link_to t(:all), admin_blogs_path, class: a_class %></li>
-			<% unless @blog_categories.empty? %>
-				<% @blog_categories.each do |blog_category|
-					b_class='nav-link'
-
-					if @blog_category.present?
-						if @blog_category.id==blog_category.id
-							b_class+=' active'
-						end
-					end
-				%>
-					<li class="nav-item"><%=link_to blog_category.title,admin_blogs_path(:category=>blog_category),class: b_class %></li>
-				<% end %>
-			<% end %>
-		</ul>
-	</nav>
-</div>
-<div class="col-12">
-	<h2 class="float-start hidden-title"><%= t(:blog_list) %></h2>
+	<h2 class="float-start hidden-title"><%= t('activerecord.models.notice') %></h2>
 	<div class="float-end">
 		<p class="summary">
-			<span id="list_count" style="display:none"><%=@blog_count %></span>
-			<%=raw t(:there_are_n_blogs,count: @blog_count) %>
+			<span id="list_count" style="display:none"><%= @notice_count %></span>
+			<%= raw t(:there_are_n_notices, count: @notice_count) %>
 		</p>
 	</div>
 </div>
@@ -38,59 +12,50 @@
 		<colgroup>
 			<col style="width:120px">
 			<col>
-			<col>
-			<col>
+			<col style="width:140px">
 			<col style="width:100px">
 			<col style="width:210px">
-			<% if can?(:update, Blog) || can?(:delete, Blog) %>
-				<col <%=manage_width(Blog) %>>
+			<% if can?(:update, Notice) || can?(:delete, Notice) %>
+				<col <%= manage_width(Notice) %>>
 			<% end %>
 		</colgroup>
 		<thead class="thead-default">
 		<tr>
-			<th class="text-center"><%= t(:enable,scope:[:activerecord,:attributes,:blog]) %></th>
-			<th><%= t(:title,scope:[:activerecord,:attributes,:blog]) %></th>
-			<th><%= t(:blog_category_id, scope: [:activerecord, :attributes, :blog]) %></th>
-			<th class="text-right"><%= t(:picture,scope:[:activerecord,:attributes,:blog_picture]) %></th>
+			<th class="text-center"><%= t(:enable, scope: [:activerecord, :attributes, :notice]) %></th>
+			<th><%= t(:title, scope: [:activerecord, :attributes, :notice]) %></th>
+			<th><%= t(:user_id, scope: [:activerecord, :attributes, :notice]) %></th>
 			<th class="text-right"><%= t(:label_count) %></th>
-			<th class="text-right"><%= t(:created_at,scope:[:activerecord,:attributes,:blog]) %></th>
-			<% if can?(:update, Blog) || can?(:delete, Blog) %>
+			<th class="text-right"><%= t(:created_at, scope: [:activerecord, :attributes, :notice]) %></th>
+			<% if can?(:update, Notice) || can?(:delete, Notice) %>
 				<th class="text-center"><%= t(:manage) %></th>
 			<% end %>
 		</tr>
 		</thead>
 		<tbody>
-		<% unless @blog_count.zero? %>
-			<% @blogs.each_with_index do |blog,index| %>
+		<% unless @notice_count.zero? %>
+			<% @notices.each do |notice| %>
 				<tr>
 					<td>
-						<div class="custom-control custom-switch">
-							<input type="checkbox" class="custom-control-input" id="notice_display<%=index %>" value="<%=blog.id %>" <% if blog.enable %> checked<% end %>>
-							<label class="custom-control-label" for="notice_display<%=index %>"><% if blog.enable %> <%=t(:display) %><% else %><%=t(:hidden) %><% end %> </label>
+						<div class="form-check form-switch" data-controller="enable-toggle"
+						     data-enable-toggle-url-value="<%= enable_admin_notice_path(notice) %>"
+						     data-enable-toggle-on-text-value="<%= t(:display) %>"
+						     data-enable-toggle-off-text-value="<%= t(:hidden) %>">
+							<input class="form-check-input" type="checkbox" id="notice_enable_<%= notice.id %>"
+							       data-enable-toggle-target="input" data-action="change->enable-toggle#toggle"<% if notice.enable %> checked<% end %>>
+							<label class="form-check-label" for="notice_enable_<%= notice.id %>" data-enable-toggle-target="label"><%= notice.enable ? t(:display) : t(:hidden) %></label>
 						</div>
 					</td>
-					<td><%= link_to blog.title,admin_blog_path(blog) %></td>
-					<td><%=blog.blog_category.title %></td>
-					<td class="text-right">
-						<% if blog.blog_picture.present? %>
-							<%= image_tag blog.blog_picture.picture.small_thumb.url %>
-						<% else %>
-							<%= t(:not_insert) %>
-						<% end %>
-					</td>
-					<td class="text-right"><%= blog.impressionist_count(:filter => :ip_address) %></td>
-					<td class="text-right"><%= I18n.l blog.created_at.to_date, :format => :long %></td>
-					<% if can?(:update, blog) or can?(:delete, blog) %>
+					<td><%= link_to notice.title, admin_notice_path(notice) %></td>
+					<td><%= notice.user&.nickname %></td>
+					<td class="text-right"><%= notice.count + notice.impressionist_count(filter: :ip_address) %></td>
+					<td class="text-right"><%= I18n.l notice.created_at.to_date, format: :long %></td>
+					<% if can?(:update, notice) or can?(:delete, notice) %>
 						<td class="text-right">
-							<% if can? :update, blog %>
-								<%= link_to edit_admin_blog_path(blog), :class => "btn btn-secondary" do %>
-									<%= t(:edit) %>
-								<% end %>
+							<% if can? :update, notice %>
+								<%= link_to t(:edit), edit_admin_notice_path(notice), class: "btn btn-secondary" %>
 							<% end %>
-							<% if can? :delete, blog %>
-								<%= link_to admin_blog_path(blog), :method => :delete, :data => { :confirm => t(:delete_confirm) }, :class => "btn btn-danger" do %>
-									<%= t(:delete) %>
-								<% end %>
+							<% if can? :delete, notice %>
+								<%= link_to t(:delete), admin_notice_path(notice), method: :delete, data: { confirm: t(:delete_confirm) }, class: "btn btn-danger" %>
 							<% end %>
 						</td>
 					<% end %>
@@ -98,13 +63,13 @@
 			<% end %>
 		<% else %>
 			<tr>
-				<td colspan="8" class="text-center"><%= t(:no_data) %></td>
+				<td colspan="6" class="text-center"><%= t(:no_data) %></td>
 			</tr>
 		<% end %>
 		</tbody>
 	</table>
 	<div class="pagination justify-content-center">
-		<%= paginate @blogs %>
+		<%= paginate @notices %>
 	</div>
-	<%= link_to t(:add), new_admin_blog_path, :class => "btn btn-primary" %>
+	<%= link_to t(:add), new_admin_notice_path, class: "btn btn-primary" %>
 </article>

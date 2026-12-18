@@ -17,6 +17,7 @@
 
 	<div class="sl-show-actions">
 		<%= link_to questions_path, class: 'btn sl-btn-outline' do %><i class="material-icons">list</i><%= t(:link_list) %><% end %>
+    <%= render 'layouts/owner_actions', record: @question %>
 	</div>
 </div>
 <% content_for :json_ld do %>

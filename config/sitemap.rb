@@ -7,11 +7,11 @@ SitemapGenerator::Sitemap.create do
 
   add intro_index_path, priority: 0.8, changefreq: 'monthly'
 
-  add galleries_path, priority: 0.7, changefreq: 'weekly', lastmod: Gallery.maximum(:updated_at)
-  GalleryCategory.order(:id).offset(1).each do |gallery_category| # 첫 카테고리는 /galleries 와 동일
+  add galleries_path, priority: 0.7, changefreq: 'weekly', lastmod: Gallery.where(enable: true).maximum(:updated_at)
+  GalleryCategory.where(enable: true).order(:id).offset(1).each do |gallery_category| # 첫 카테고리는 /galleries 와 동일
     add galleries_path(gallery_category_id: gallery_category.id), priority: 0.6, changefreq: 'weekly'
   end
-  Gallery.find_each do |gallery|
+  Gallery.where(enable: true).find_each do |gallery|
     add gallery_path(gallery), priority: 0.5, lastmod: gallery.updated_at,
         images: (gallery.photo.present? ? [{ loc: (gallery.photo.url.to_s.start_with?('//') ? "https:#{gallery.photo.url}" : gallery.photo.url.to_s), title: gallery.title }] : [])
   end
@@ -47,9 +47,10 @@ SitemapGenerator::Sitemap.create do
   # 글이 5개 이상인 태그만 색인 대상 (그 미만은 noindex 처리됨)
   ActsAsTaggableOn::Tag.where('taggings_count >= ?', 5).find_each do |tag|
     blog_ids = ActsAsTaggableOn::Tagging.where(tag_id: tag.id, taggable_type: 'Blog').select(:taggable_id)
-    next if blog_ids.count < 5
+    blogs = Blog.where(enable: true, id: blog_ids)
+    next if blogs.count < 5
 
     add tag_path(tag: tag.name), priority: 0.5, changefreq: 'weekly',
-        lastmod: Blog.where(id: blog_ids).maximum(:updated_at)
+        lastmod: blogs.maximum(:updated_at)
   end
 end

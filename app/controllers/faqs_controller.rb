@@ -25,6 +25,7 @@ class FaqsController < ApplicationController
 
     @faq_count = Faq.where(condition).count
     @faqs = Faq.where(condition).order('id desc').page(params[:page]).per(10)
+    ensure_page_exists!(@faqs)
 
     respond_to do |format|
       format.html # _slide.html.erb
@@ -35,6 +36,7 @@ class FaqsController < ApplicationController
   # GET /faqs/1
   # GET /faqs/1.json
   def show
+    ensure_visible!(@faq)
     @title = @faq.title
     # 질문과 답변을 함께 넣어 검색 결과 요약이 자연스럽게
     @meta_description = @faq.content.present? ? "Q. #{@faq.title} A. #{@faq.content.to_plain_text.squish}" : @faq.title

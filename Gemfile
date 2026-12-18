@@ -95,6 +95,8 @@ group :development do
 end
 
 group :test do
+  # Rails 7.1 은 minitest 6 과 호환되지 않음 (Rails 8 이상으로 올리면 제거 가능)
+  gem "minitest", "~> 5.25"
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"

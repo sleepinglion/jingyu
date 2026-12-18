@@ -4,8 +4,8 @@
 		<%= @admin_notice.title %>
 	</p>
 	<p>
-  	<b><%=t(:content,scope:[:activerecord,:attributes,:notice_content]) %></b>
-		<%= simple_format(@admin_notice.notice_content.content) %>
+  	<b><%=t(:content,scope:[:activerecord,:attributes,:notice]) %></b>
+		<%= @admin_notice.content %>
 	</p>
 	<p>
   	<b><%=t(:label_count) %></b>
@@ -21,7 +21,7 @@
   </p>
   <p>
   	<b><%=t(:label_updated_at) %></b>
-  	<%= @admin_notice.created_at %>
+  	<%= @admin_notice.updated_at %>
   </p>
 </div>
 <% if can? :update, @admin_notice %>

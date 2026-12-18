@@ -6,13 +6,14 @@ class User < ApplicationRecord
 
   has_many :notice, :dependent=> :destroy
   has_many :blog, :dependent=> :destroy
-  has_many :gallery, :dependent=> :destroy
 
   has_many :user_authentications, dependent: :destroy
   has_many :user_pictures, dependent: :destroy
 
   accepts_nested_attributes_for :user_authentications, allow_destroy: true
-  accepts_nested_attributes_for :user_pictures, :allow_destroy => true
+  # 파일을 고르지 않은 빈 사진 폼은 무시 (picture 컬럼 NOT NULL)
+  accepts_nested_attributes_for :user_pictures, allow_destroy: true,
+                                reject_if: ->(attrs) { attrs['id'].blank? && attrs['picture'].blank? }
 
   def self.create_from_omniauth(params)
     self.__send__(params.provider, params)

@@ -14,6 +14,7 @@
   </div>
   <div class="sl-show-actions">
     <%= link_to notices_path, class: 'btn sl-btn-outline' do %><i class="material-icons">list</i><%= t(:link_list) %><% end %>
+    <%= render 'layouts/owner_actions', record: @notice %>
   </div>
 </article>
 <% content_for :json_ld do %>

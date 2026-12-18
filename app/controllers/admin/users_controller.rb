@@ -1,5 +1,5 @@
 class Admin::UsersController < Admin::AdminController
-  before_action :set_admin_question, only: [:show, :edit, :update, :destroy]
+  before_action :set_admin_user, only: [:show, :edit, :update, :destroy]
 
     def initialize(*params)
       super(*params)
@@ -46,14 +46,14 @@ class Admin::UsersController < Admin::AdminController
   # POST /admin_users
   # POST /admin_users.json
   def create
-    @admin_user = User.new(admin_user_params)
+    @admin_user = User.new(user_params)
 
     respond_to do |format|
       if @admin_user.save
-        format.html { redirect_to @admin_user, notice: @controller_name +t(:message_success_create) }
-        format.json { render json: @admin_user, status: :created, location: @admin_user }
+        format.html { redirect_to admin_user_path(@admin_user), notice: @controller_name +t(:message_success_create) }
+        format.json { render json: @admin_user, status: :created, location: admin_user_url(@admin_user) }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_entity }
         format.json { render json: @admin_user.errors, status: :unprocessable_entity }
       end
     end
@@ -63,11 +63,11 @@ class Admin::UsersController < Admin::AdminController
   # PUT /admin_users/1.json
   def update
     respond_to do |format|
-      if @admin_user.update_attributes(admin_user_params)
-        format.html { redirect_to @admin_user, notice: @controller_name +t(:message_success_update) }
+      if @admin_user.update(user_params)
+        format.html { redirect_to admin_user_path(@admin_user), notice: @controller_name +t(:message_success_update) }
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_entity }
         format.json { render json: @admin_user.errors, status: :unprocessable_entity }
       end
     end
@@ -91,7 +91,11 @@ class Admin::UsersController < Admin::AdminController
   end
 
   # Never trust parameters from the scary internet, only allow the white list through.
-  def admin_user_params
-    params.require(:admin_user).permit(:id, :url, :title, :description, :photo)
+  # (load_and_authorize_resource 가 찾을 수 있도록 이름은 user_params)
+  def user_params
+    permitted = params.require(:user).permit(:nickname, :email, :password, :password_confirmation, :description, :url)
+    # 비밀번호를 비워두면 기존 비밀번호 유지
+    permitted = permitted.except(:password, :password_confirmation) if action_name == 'update' && permitted[:password].blank?
+    permitted
   end
 end

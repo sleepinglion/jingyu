@@ -4,8 +4,8 @@
 		<%= @question.title %>
 	</p>
 	<p>
-  	<b><%=t(:content,scope:[:activerecord,:attributes,:question_content]) %></b>
-		<%= simple_format(@question.content) %>
+  	<b><%=t(:content,scope:[:activerecord,:attributes,:question]) %></b>
+		<%= @question.content %>
 	</p>
 	<p>
   	<b><%=t(:label_count) %></b>
@@ -21,7 +21,7 @@
   </p>
   <p>
   	<b><%=t(:label_updated_at) %></b>
-  	<%= @question.created_at %>
+  	<%= @question.updated_at %>
   </p>
 </div>
 <% if can? :update, @question %>

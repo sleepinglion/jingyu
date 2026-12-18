@@ -38,17 +38,13 @@
 			<% @guest_books.each_with_index do |guest_book,index| %>
 				<tr>
 					<td>
-						<div class="form-check form-switch">
-							<input
-								class="form-check-input"
-								type="checkbox"
-								id="notice_display<%= index %>"
-								value="<%= guest_book.id %>"
-								<% if guest_book.enable %> checked <% end %>
-							>
-							<label class="form-check-label" for="notice_display<%= index %>">
-								<% if guest_book.enable %> <%= t(:display) %> <% else %> <%= t(:hidden) %> <% end %>
-							</label>
+						<div class="form-check form-switch" data-controller="enable-toggle"
+						     data-enable-toggle-url-value="<%= enable_admin_guest_book_path(guest_book) %>"
+						     data-enable-toggle-on-text-value="<%= t(:display) %>"
+						     data-enable-toggle-off-text-value="<%= t(:hidden) %>">
+						  <input class="form-check-input" type="checkbox" id="guest_book_enable_<%= guest_book.id %>"
+						         data-enable-toggle-target="input" data-action="change->enable-toggle#toggle"<% if guest_book.enable %> checked<% end %>>
+						  <label class="form-check-label" for="guest_book_enable_<%= guest_book.id %>" data-enable-toggle-target="label"><%= guest_book.enable ? t(:display) : t(:hidden) %></label>
 						</div>
 					</td>
 					<td><%= link_to guest_book.title,admin_guest_book_path(guest_book) %></td>

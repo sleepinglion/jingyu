@@ -4,7 +4,9 @@ Rails.application.routes.draw do
   get 'home/no_aside'=>'home#no_aside'
   get 'feed',:to=>'home#feed'
 
-  resources :intro, :blogs, :galleries, :notices, :faq_categories,:faqs, :histories, :questions, :guest_books
+  resources :intro, :blogs, :galleries, :notices, :faqs, :histories, :questions, :guest_books
+
+  resources :faq_categories, only: [:index, :show]
 
   get 'tags/:tag', to: 'tags#index', as: :tag
   resources :comments, only: [:create, :destroy]
@@ -72,6 +74,13 @@ Rails.application.routes.draw do
       resources :guest_book_comments do
         get 'password',:on=>:collection
         post 'password',:on=>:collection
+      end
+    end
+
+    # 목록에서 보임/숨김 토글 (Stimulus enable-toggle)
+    %i[blogs galleries questions guest_books notices blog_categories gallery_categories].each do |name|
+      resources name, only: [] do
+        patch :enable, on: :member
       end
     end
   end

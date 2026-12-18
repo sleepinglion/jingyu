@@ -40,6 +40,7 @@
 
 	<div class="sl-show-actions">
 		<%= link_to blogs_path(blog_category_id: @blog_category&.id), class: 'btn sl-btn-outline' do %><i class="material-icons">list</i><%= t(:link_list) %><% end %>
+    <%= render 'layouts/owner_actions', record: @blog %>
 	</div>
 </div>
 <% content_for :json_ld do %>

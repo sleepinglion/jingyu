@@ -1,8 +1,15 @@
 class CommentsController < ApplicationController
+  COMMENTABLE_TYPES = %w[Blog Question GuestBook].freeze
+
   before_action :authenticate_user!, only: [:create, :destroy]
 
   def create
+    # 댓글을 달 수 있는 글만 허용하고, 숨김글·비밀글은 볼 수 있는 사람만 작성 가능
+    raise ActiveRecord::RecordNotFound unless COMMENTABLE_TYPES.include?(commentable_type)
+
     commentable = commentable_type.constantize.find(commentable_id)
+    ensure_visible!(commentable)
+    authorize! :show, commentable
     @comment = Comment.build_from(commentable, current_user.id, body)
 
     respond_to do |format|

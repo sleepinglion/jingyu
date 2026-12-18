@@ -9,9 +9,29 @@
 		</ul>
 	</div>
 	<% end %>
-	<div class="field">
-		<%= f.label :name %><br />
-		<%= f.text_field :name,{'class'=>'sl_input','required'=>'required'} %>
+	<div class="form-group">
+		<%= f.label :nickname %>
+		<%= f.text_field :nickname, class: 'form-control', required: true %>
+	</div>
+	<div class="form-group">
+		<%= f.label :email %>
+		<%= f.email_field :email, class: 'form-control', required: true %>
+	</div>
+	<div class="form-group">
+		<%= f.label :password %><% if @admin_user.persisted? %> <small>(바꿀 때만 입력)</small><% end %>
+		<%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', required: @admin_user.new_record? %>
+	</div>
+	<div class="form-group">
+		<%= f.label :password_confirmation %>
+		<%= f.password_field :password_confirmation, class: 'form-control', autocomplete: 'new-password', required: @admin_user.new_record? %>
+	</div>
+	<div class="form-group">
+		<%= f.label :description %>
+		<%= f.text_field :description, class: 'form-control' %>
+	</div>
+	<div class="form-group">
+		<%= f.label :url %>
+		<%= f.text_field :url, class: 'form-control' %>
 	</div>
 	<div class="actions">
 	  <%= f.submit :class=>'btn btn-primary' %>

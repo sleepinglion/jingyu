@@ -36,17 +36,13 @@
 			<% @gallery_categories.each do |gallery_category,index| %>
 			<tr>
 				<td>
-					<div class="form-check form-switch">
-						<input
-							class="form-check-input"
-							type="checkbox"
-							id="notice_display<%= index %>"
-							value="<%= gallery_category.id %>"
-							<% if gallery_category.enable %> checked <% end %>
-						>
-						<label class="form-check-label" for="notice_display<%= index %>">
-							<% if gallery_category.enable %> <%= t(:display) %> <% else %> <%= t(:hidden) %> <% end %>
-						</label>
+					<div class="form-check form-switch" data-controller="enable-toggle"
+					     data-enable-toggle-url-value="<%= enable_admin_gallery_category_path(gallery_category) %>"
+					     data-enable-toggle-on-text-value="<%= t(:display) %>"
+					     data-enable-toggle-off-text-value="<%= t(:hidden) %>">
+					  <input class="form-check-input" type="checkbox" id="gallery_category_enable_<%= gallery_category.id %>"
+					         data-enable-toggle-target="input" data-action="change->enable-toggle#toggle"<% if gallery_category.enable %> checked<% end %>>
+					  <label class="form-check-label" for="gallery_category_enable_<%= gallery_category.id %>" data-enable-toggle-target="label"><%= gallery_category.enable ? t(:display) : t(:hidden) %></label>
 					</div>
 				</td>
 				<td><%= link_to gallery_category.title,admin_gallery_category_path(gallery_category) %></td>

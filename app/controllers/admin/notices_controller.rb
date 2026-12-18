@@ -6,7 +6,8 @@ class Admin::NoticesController < Admin::AdminController
   def index
     params[:per_page] = 10 unless params[:per_page].present?
 
-    @notices = Notice.order('id desc').page(params[:page]).per(params[:per_page])
+    @notice_count = Notice.count
+    @notices = Notice.includes(:user).order('id desc').page(params[:page]).per(params[:per_page])
   end
 
   # GET /notices/1
@@ -16,8 +17,7 @@ class Admin::NoticesController < Admin::AdminController
 
   # GET /notices/new
   def new
-    @notice = Notice.new
-    @notice.build_notice_content
+    @admin_notice = Notice.new
   end
 
   # GET /notices/1/edit
@@ -28,13 +28,14 @@ class Admin::NoticesController < Admin::AdminController
   # POST /notices.json
   def create
     @admin_notice = Notice.new(notice_params)
+    @admin_notice.user_id = current_admin.id
 
     respond_to do |format|
       if @admin_notice.save
         format.html { redirect_to admin_notice_path(@admin_notice), notice: @controller_name +t(:message_success_create)}
         format.json { render action: 'show', status: :created, location: @admin_notice }
       else
-        format.html { render action: 'new' }
+        format.html { render action: 'new', status: :unprocessable_entity }
         format.json { render json: @admin_notice.errors, status: :unprocessable_entity }
       end
     end
@@ -48,7 +49,7 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to admin_notice_path(@admin_notice), notice: @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: 'edit' }
+        format.html { render action: 'edit', status: :unprocessable_entity }
         format.json { render json: @admin_notice.errors, status: :unprocessable_entity }
       end
     end
@@ -72,6 +73,6 @@ class Admin::NoticesController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def notice_params
-    params.require(:notice).permit(:id,:title,:count,notice_content_attributes: [:id,:content]).merge(user_id: current_admin.id)
+    params.require(:notice).permit(:title, :count, :enable, :content)
   end
 end

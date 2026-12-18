@@ -1,6 +1,9 @@
 class QuestionsController < ApplicationController
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_question, only: [:show, :edit, :update, :destroy]
+  before_action -> { authorize! :create, Question }, only: [:new, :create]
+  before_action -> { authorize! :update, @question }, only: [:edit, :update]
+  before_action -> { authorize! :destroy, @question }, only: [:destroy]
 
   def initialize(*params)
     super(*params)
@@ -10,17 +13,20 @@ class QuestionsController < ApplicationController
   # GET /questions
   # GET /questions.json
   def index
-    @questions = Question.order(id:'desc').page(params[:page]).per(15)
+    @questions = Question.where(enable: true).order(id:'desc').page(params[:page]).per(15)
+    ensure_page_exists!(@questions)
 
     respond_to do |format|
       format.html # index.html.erb
-      format.json { render :json => @questions }
+      format.json { render :json => @questions.select { |question| can?(:show, question) } }
     end
   end
 
   # GET /questions/1
   # GET /questions/1.json
   def show
+    ensure_visible!(@question)
+    authorize! :show, @question # 비밀글은 작성자와 관리자만
     @title = @question.title
     @meta_description = @question.content.presence || t(:meta_description_question)
     @meta_description_more = t(:meta_description_question)
@@ -75,7 +81,7 @@ class QuestionsController < ApplicationController
         format.html { redirect_to @question, :notice=> @controller_name +t(:message_success_create)}
         format.json { render :json => @question, :status => :created, :location => @question }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", status: :unprocessable_entity }
         format.json { render :json => @question.errors, :status => :unprocessable_entity }
       end
     end
@@ -85,11 +91,11 @@ class QuestionsController < ApplicationController
   # PUT /questions/1.json
   def update
     respond_to do |format|
-      if @question.update_attributes(question_params)
+      if @question.update(question_params)
         format.html { redirect_to @question, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        format.html { render :action => "edit", status: :unprocessable_entity }
         format.json { render :json => @question.errors, :status => :unprocessable_entity }
       end
     end
@@ -118,6 +124,6 @@ class QuestionsController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def question_params
-    params.require(:question).permit(:user_id,:title,:name,:password, :content).merge(:user_id=>current_user)
+    params.require(:question).permit(:title, :secret, :content)
   end
 end

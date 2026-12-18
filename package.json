@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "build:css": "sass ./app/assets/stylesheets:./app/assets/builds --no-source-map --load-path=node_modules",
+    "build:css": "sass ./app/assets/stylesheets:./app/assets/builds --no-source-map --style=compressed --load-path=node_modules",
     "build:css:watch": "yarn build:css --watch"
   },
   "dependencies": {

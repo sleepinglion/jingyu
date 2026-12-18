@@ -1,20 +1,16 @@
-<section id="admin_user_show">
-	<div class="slboard_content">
-		<div class="sl_content_header">
-			<h3><%= @admin_notice.title %></h3>
-			<p>작성자 :<%= @admin_notice.user.nickname %>&nbsp;&nbsp;&nbsp; 작성일 : <%= @admin_notice.created_at %></p>
-		</div>
-		<div class="sl_content_main">
-			<div class="sl_content_text">  <%= simple_format(@admin_notice.notice_content.content) %></div>
-		</div>
-	</div>
-	<div id="sl_bottom_menu">
-		<% if user_signed_in? %>
-		<% if current_user.admin? %>
-		<%= link_to '글쓰기', new_admin_notice_path %>
-		<%= link_to '글수정', edit_admin_notice_path(@admin_notice) %>
-		<% end %>
-		<% end %>		
-		<%= link_to '목록으로',admin_notices_path %>
-	</div>
-</section>
+<div class="sl_show">
+	<% %i[nickname email description url sign_in_count].each do |name| %>
+	<p>
+		<b><%= User.human_attribute_name(name) %></b>
+		<%= @admin_user.public_send(name) %>
+	</p>
+	<% end %>
+	<p>
+		<b><%= t(:label_created_at) %></b>
+		<%= @admin_user.created_at %>
+	</p>
+</div>
+<% if can? :update, @admin_user %>
+<%= link_to t(:link_edit), edit_admin_user_path(@admin_user) %> |
+<% end %>
+<%= link_to t(:link_list), admin_users_path %>
