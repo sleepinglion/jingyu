@@ -1,0 +1,7 @@
+<%# 본인 글 또는 관리자에게만 보이는 수정/삭제 버튼 %>
+<% if can? :update, record %>
+  <%= link_to edit_polymorphic_path(record), class: 'btn sl-btn-outline', rel: 'nofollow' do %><i class="material-icons">edit</i><%= t(:link_edit) %><% end %>
+<% end %>
+<% if can? :destroy, record %>
+  <%= button_to polymorphic_path(record), method: :delete, class: 'btn sl-btn-outline', form: { data: { turbo_confirm: t(:delete_confirm) } } do %><i class="material-icons">delete</i><%= t(:link_delete) %><% end %>
+<% end %>

@@ -1,0 +1,9 @@
+# 실시간 기능(Action Cable)을 쓰지 않으므로 별도 서버가 필요 없는 async 사용
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+production:
+  adapter: async
