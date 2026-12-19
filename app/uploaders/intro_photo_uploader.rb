@@ -3,13 +3,6 @@ class IntroPhotoUploader < CarrierWave::Uploader::Base
   include CarrierWave::RMagick
   #include CarrierWave::MiniMagick
 
-  # Choose what kind of storage to use for this uploader:
-  if Rails.env.production?
-    storage :fog
-  else
-    storage :file
-  end
-
   def size_range
     1.byte..1.megabytes
   end
@@ -18,7 +11,7 @@ class IntroPhotoUploader < CarrierWave::Uploader::Base
   # This is a sensible default for uploaders that are meant to be mounted:
   def store_dir
     upload_dir="#{model.class.to_s.underscore}/#{mounted_as}/#{model.id}"
-    unless Rails.env.production?
+    if self.class.storage == CarrierWave::Storage::File
       upload_dir='uploads/'+upload_dir
     end
 

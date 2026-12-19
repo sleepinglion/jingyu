@@ -24,7 +24,6 @@ Rails.application.configure do
 
     # 이미지
     policy.img_src :self, :https, :data,
-                   'https://jedaeroweb.blob.core.windows.net',
                    'https://pagead2.googlesyndication.com',
                    'https://googleads.g.doubleclick.net',
                    'https://tpc.googlesyndication.com',

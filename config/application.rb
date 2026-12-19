@@ -17,6 +17,10 @@ module Jingyu
     config.autoload_lib(ignore: %w(assets tasks))
     config.time_zone = 'Seoul'
 
+    # .env 에 아래 값이 모두 있을 때만 Azure 저장소를 쓴다. 없으면 업로드와 화면 파일을 서버에 둔다
+    config.x.azure_storage = Rails.env.production? &&
+      %w[FOG_PROVIDER FOG_DIRECTORY AZURE_STORAGE_ACCOUNT_NAME AZURE_STORAGE_ACCESS_KEY].all? { |key| ENV[key].present? }
+
     # The default locale is :en and all translations from config/locales/*.rb,yml are auto loaded.
     #config.i18n.load_path += Dir[Rails.root.join('locales', '*.{rb,yml}').to_s]
 

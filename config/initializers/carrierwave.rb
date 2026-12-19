@@ -1,5 +1,6 @@
 CarrierWave.configure do |config|
-  if Rails.env.production?
+  # 업로더들은 여기서 정한 저장소를 그대로 쓴다
+  if Rails.application.config.x.azure_storage
     require 'dotenv/load'
     require 'fog/azurerm'
     config.storage = :fog
