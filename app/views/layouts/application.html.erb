@@ -12,7 +12,9 @@
 <meta name="author" content="정진규">
 <meta name="format-detection" content="telephone=no">
 <link rel="alternate" type="application/rss+xml" title="<%= t(:application_name) %> RSS" href="<%= t(:site_full_url) %>/feed.rss">
+<% if ENV['GTAG_ID'].present? %>
 <link rel="preconnect" href="https://www.googletagmanager.com">
+<% end %>
 <%= stylesheet_link_tag "front", :media => "all", "data-turbo-track" => "reload" %>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
@@ -41,15 +43,18 @@
 <%= render :partial => 'layouts/footer' %>
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog"></div>
 <%= javascript_importmap_tags %>
+<%# .env 의 GTAG_ID 가 없으면 구글 태그를 넣지 않는다 %>
+<% if ENV['GTAG_ID'].present? %>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TZXFX7C4PT"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<%= ENV['GTAG_ID'] %>"></script>
 <script>
 	window.dataLayer = window.dataLayer || [];
 	function gtag(){dataLayer.push(arguments);}
 	gtag('js', new Date());
 
-	gtag('config', 'G-TZXFX7C4PT');
+	gtag('config', '<%= j ENV['GTAG_ID'] %>');
 </script>
+<% end %>
 
 </body>
 </html>
