@@ -12,9 +12,6 @@
 <meta name="author" content="정진규">
 <meta name="format-detection" content="telephone=no">
 <link rel="alternate" type="application/rss+xml" title="<%= t(:application_name) %> RSS" href="<%= t(:site_full_url) %>/feed.rss">
-<% if ENV['GTAG_ID'].present? %>
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<% end %>
 <%= stylesheet_link_tag "front", :media => "all", "data-turbo-track" => "reload" %>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
