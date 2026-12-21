@@ -1,9 +1,12 @@
 class NoticesController < ApplicationController
+  include ViewCountable
+
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_notice, only: [:show, :edit, :update, :destroy]
   before_action -> { authorize! :create, Notice }, only: [:new, :create]
   before_action -> { authorize! :update, @notice }, only: [:edit, :update]
   before_action -> { authorize! :destroy, @notice }, only: [:destroy]
+  count_views :notice
 
   # GET /notices
   # GET /notices.json

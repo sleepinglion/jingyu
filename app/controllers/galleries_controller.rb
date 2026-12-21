@@ -1,9 +1,12 @@
 class GalleriesController < ApplicationController
+  include ViewCountable
+
   before_action :authenticate_user!, :except => [:index, :show]
   before_action :set_gallery, only: [:show, :edit, :update, :destroy]
   before_action -> { authorize! :create, Gallery }, only: [:new, :create]
   before_action -> { authorize! :update, @gallery }, only: [:edit, :update]
   before_action -> { authorize! :destroy, @gallery }, only: [:destroy]
+  count_views :gallery
 
   def initialize(*params)
     super(*params)

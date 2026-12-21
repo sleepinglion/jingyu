@@ -9,7 +9,7 @@
 	</p>
 	<p>
   	<b><%=t(:label_count) %></b>
-  	<%=@question.count+@question.impressionist_count(:filter=>:ip_address) %>
+  	<%=@question.count %>
   </p>
 	<p>
 		<b><%=t(:enable,scope:[:activerecord,:attributes,:question]) %></b>

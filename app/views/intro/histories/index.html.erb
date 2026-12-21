@@ -30,7 +30,7 @@
 			<tr>
 				<td><p class="sl_name"><%= history.user.nickname %></p></td>
 				<td><p><%= link_to history.title, notice  %></p></td>
-				<td class="sl_right"><p class="sl_count"><%= history.impressionist_count(:filter=>:ip_address) %></p></td>
+				<td class="sl_right"><p class="sl_count"><%= history.count %></p></td>
 				<td class="sl_right"><p class="sl_registered_date"><%=getFormatDate(history.created_at.to_s) %></p></td>
 			</tr>
 			<% end %>			

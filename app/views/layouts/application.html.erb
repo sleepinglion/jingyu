@@ -11,6 +11,8 @@
 	<%= display_meta_tags(default_meta_tags) %>
 <meta name="author" content="정진규">
 <meta name="format-detection" content="telephone=no">
+<%# 마우스만 올려도 미리 불러오면 조회수가 올라가므로 끔 %>
+<meta name="turbo-prefetch" content="false">
 <link rel="alternate" type="application/rss+xml" title="<%= t(:application_name) %> RSS" href="<%= t(:site_full_url) %>/feed.rss">
 <%= stylesheet_link_tag "front", :media => "all", "data-turbo-track" => "reload" %>
 <link rel="icon" href="/favicon.ico" sizes="any">

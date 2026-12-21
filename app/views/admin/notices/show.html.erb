@@ -9,7 +9,7 @@
 	</p>
 	<p>
   	<b><%=t(:label_count) %></b>
-  	<%=@admin_notice.count+@admin_notice.impressionist_count(:filter=>:ip_address) %>
+  	<%=@admin_notice.count %>
   </p>
 	<p>
 		<b><%=t(:enable,scope:[:activerecord,:attributes,:notice]) %></b>

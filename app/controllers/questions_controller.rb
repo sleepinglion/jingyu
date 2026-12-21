@@ -1,9 +1,12 @@
 class QuestionsController < ApplicationController
+  include ViewCountable
+
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_question, only: [:show, :edit, :update, :destroy]
   before_action -> { authorize! :create, Question }, only: [:new, :create]
   before_action -> { authorize! :update, @question }, only: [:edit, :update]
   before_action -> { authorize! :destroy, @question }, only: [:destroy]
+  count_views :question
 
   def initialize(*params)
     super(*params)

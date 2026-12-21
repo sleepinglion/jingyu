@@ -6,10 +6,6 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-# omniauth-rails_csrf_protection 이 Rails 8.1 에서 ActionController::Base 를 오토로더보다 먼저 로드해서
-# impressionist 2.0.0 이 자기 컨트롤러 모듈을 찾지 못한다. 그래서 직접 먼저 로드한다
-require Impressionist::Engine.root.join("app/controllers/impressionist_controller").to_s
-
 module Jingyu
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.

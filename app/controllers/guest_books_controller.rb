@@ -1,9 +1,12 @@
 class GuestBooksController < ApplicationController
+  include ViewCountable
+
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_guest_book, only: [:show, :edit, :update, :destroy]
   before_action -> { authorize! :create, GuestBook }, only: [:new, :create]
   before_action -> { authorize! :update, @guest_book }, only: [:edit, :update]
   before_action -> { authorize! :destroy, @guest_book }, only: [:destroy]
+  count_views :guest_book
 
   def initialize(*params)
     super(*params)

@@ -33,7 +33,7 @@
 		</div>
 		<div id="sl_gallery_right" class="col-12 col-lg-5">
 			<div>
-				<%= simple_format gallery.content %>
+				<%= simple_format gallery.content.to_s %>
 			</div>
 			<div class="add_info">
 				<span><%= get_dt_format(gallery.created_at.to_date) %></span>

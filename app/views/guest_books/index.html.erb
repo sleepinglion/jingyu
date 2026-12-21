@@ -11,7 +11,7 @@
 						<div class="sl-meta">
 							<span><i class="material-icons">person</i><%= userName(guest_book,10) %></span>
 							<span><i class="material-icons">schedule</i><%= time_ago_in_words guest_book.created_at.to_date %></span>
-							<span><i class="material-icons">visibility</i><%= guest_book.count + guest_book.impressionist_count(:filter=>:ip_address) %></span>
+							<span><i class="material-icons">visibility</i><%= guest_book.count %></span>
 						</div>
 					</div>
 					<% unless comments.zero? %>

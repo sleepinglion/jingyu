@@ -1,5 +1,4 @@
 class Faq < ApplicationRecord
-  is_impressionable
   has_rich_text :content
 
   validates_presence_of :title

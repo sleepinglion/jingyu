@@ -52,7 +52,7 @@
 					<td class="text-right">
 
 					</td>
-					<td class="text-right"><%= guest_book.impressionist_count(:filter => :ip_address) %></td>
+					<td class="text-right"><%= guest_book.count %></td>
 					<td class="text-right"><%= I18n.l guest_book.created_at.to_date, :format => :long %></td>
 					<% if can?(:update, guest_book) or can?(:delete, guest_book) %>
 						<td class="text-right">

@@ -1,5 +1,4 @@
 class Blog < ApplicationRecord
-  is_impressionable
   acts_as_taggable
   acts_as_commentable
   has_rich_text :content

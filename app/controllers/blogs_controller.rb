@@ -1,9 +1,12 @@
 class BlogsController < ApplicationController
+  include ViewCountable
+
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_blog, only: [:show, :edit, :update, :destroy]
   before_action -> { authorize! :create, Blog }, only: [:new, :create]
   before_action -> { authorize! :update, @blog }, only: [:edit, :update]
   before_action -> { authorize! :destroy, @blog }, only: [:destroy]
+  count_views :blog
 
   # GET /blogs
   # GET /blogs.json

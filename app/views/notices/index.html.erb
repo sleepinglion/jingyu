@@ -10,7 +10,7 @@
 						<div class="sl-meta">
 							<span><i class="material-icons">person</i><%= userName(notice,10) %></span>
 							<span><i class="material-icons">schedule</i><%= time_ago_in_words notice.created_at.to_date %></span>
-							<span><i class="material-icons">visibility</i><%= notice.impressionist_count(:filter=>:ip_address) %></span>
+							<span><i class="material-icons">visibility</i><%= notice.count %></span>
 						</div>
 					</div>
 				</article>

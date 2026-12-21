@@ -82,7 +82,7 @@
 							<%= t(:not_insert) %>
 						<% end %>
 					</td>
-					<td class="text-right"><%= gallery.impressionist_count(:filter => :ip_address) %></td>
+					<td class="text-right"><%= gallery.count %></td>
 					<td class="text-right"><%= I18n.l gallery.created_at.to_date, :format => :long %></td>
 					<% if can?(:update, gallery) or can?(:delete, gallery) %>
 						<td class="text-right">

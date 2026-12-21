@@ -1,6 +1,9 @@
 class FaqsController < ApplicationController
+  include ViewCountable
+
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_faq, only: [:show]
+  count_views :faq
 
   def initialize(*params)
     super(*params)

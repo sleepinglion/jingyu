@@ -17,7 +17,7 @@
 						<div class="sl-meta">
 							<span><i class="material-icons">person</i><%= userName(question,10) %></span>
 							<span><i class="material-icons">schedule</i><%= time_ago_in_words question.created_at.to_date %></span>
-							<span><i class="material-icons">visibility</i><%= question.count + question.impressionist_count(:filter=>:ip_address) %></span>
+							<span><i class="material-icons">visibility</i><%= question.count %></span>
 						</div>
 					</div>
 					<span class="sl-status <%= answered ? 'is-done' : 'is-wait' %>"><%= answered ? t(:answer) : t(:no_answer) %></span>

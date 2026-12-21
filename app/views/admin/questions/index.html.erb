@@ -52,7 +52,7 @@
           <td class="text-right">
 
           </td>
-          <td class="text-right"><%= question.impressionist_count(:filter => :ip_address) %></td>
+          <td class="text-right"><%= question.count %></td>
           <td class="text-right"><%= I18n.l question.created_at.to_date, :format => :long %></td>
           <% if can?(:update, question) or can?(:delete, question) %>
             <td class="text-right">
