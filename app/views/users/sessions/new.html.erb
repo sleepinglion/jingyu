@@ -17,8 +17,7 @@
 
 		<div class="d-none" data-login-target="noSnsLogin">
 			<p class="sl-auth-label"><%= t(:login_title) %></p>
-			<%= form_for(resource, :as => resource_name, :url => session_path(resource_name), :html => { :id => "sl_login_form", :class => "sl-auth-form", :role => "form" }) do |f| %>
-				<%= render "users/shared/error_messages", resource: resource %>
+			<%= form_for(:user, :url => user_session_path, :html => { :id => "sl_login_form", :class => "sl-auth-form", :role => "form" }) do |f| %>
 				<div class="mb-3">
 					<%= f.label :email, t(:email), class: "form-label" %>
 					<%= f.email_field :email, :autofocus => true, :autocomplete => "email", :class => "form-control form-control-lg", :required => "required", :placeholder => t(:login_p_email) %>
@@ -29,7 +28,7 @@
 				</div>
 				<div class="form-check mb-4">
 					<%= f.check_box :remember_me, class: "form-check-input", data: { action: "change->login#handleRememberMe" } %>
-					<%= f.label :remember_me, class: "form-check-label" %>
+					<%= f.label :remember_me, User.human_attribute_name(:remember_me), class: "form-check-label" %>
 				</div>
 				<button type="submit" class="btn sl-btn-primary btn-lg w-100 justify-content-center"><%= t(:login) %></button>
 			<% end %>

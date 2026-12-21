@@ -1,11 +1,11 @@
 <div class="row">
 	<section class="col-12">
-		<%= form_for resource,
-								 as: resource_name,
-								 url: registration_path(resource_name),
+		<%= form_for @user,
+								 as: :user,
+								 url: user_registration_path,
 								 html: { multipart: true },
 								 data: { controller: "user-form", action: "submit->user-form#submit", turbo: false } do |f|  %>
-			<%= render "users/shared/error_messages", resource: resource %>
+			<%= render "users/shared/error_messages", resource: @user %>
 			<article>
 				<h3>필수입력 사항</h3>
 				<div class="card">

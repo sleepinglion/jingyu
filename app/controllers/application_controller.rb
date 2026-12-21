@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  include Authentication
+
   layout :layout
 
   before_action :normalize_seo_query_params
@@ -188,7 +190,7 @@ class ApplicationController < ActionController::Base
   def seo_noindex?
     return @seo_noindex unless @seo_noindex.nil?
     return true unless request.get? || request.head?
-    return true if devise_controller?
+    return true if controller_path.start_with?('users/', 'admins/')
     return true if %w[new edit popup].include?(action_name)
     return true if params[:no_layout].present?
 
@@ -261,22 +263,5 @@ class ApplicationController < ActionController::Base
   def ensure_page_exists!(records)
     raise ActiveRecord::RecordNotFound if params[:page].to_i > 1 && records.empty?
   end
-
-  def admin_signed_in?
-    user_signed_in? && current_user.admin?
-  end
-
-  def current_admin
-    @current_admin ||= current_user if user_signed_in? && current_user.admin?
-  end
-
-  def authenticate_admin!(opts = {})
-    unless current_admin
-      redirect_to new_admin_session_path, alert: "관리자 로그인이 필요합니다."
-    end
-  end
-
-
-  helper_method :admin_signed_in?, :current_admin
 end
 

@@ -194,12 +194,6 @@ GEM
     debug (1.11.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
-    devise (5.0.4)
-      bcrypt (~> 3.0)
-      orm_adapter (~> 0.1)
-      railties (>= 7.0)
-      responders
-      warden (~> 1.2.3)
     domain_name (0.6.20240107)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
@@ -404,7 +398,6 @@ GEM
     omniauth-twitter (1.4.0)
       omniauth-oauth (~> 1.1)
       rack
-    orm_adapter (0.5.0)
     ostruct (0.6.3)
     pkg-config (1.6.5)
     pp (0.6.3)
@@ -485,9 +478,6 @@ GEM
     regexp_parser (2.12.0)
     reline (0.6.3)
       io-console (~> 0.5)
-    responders (3.2.0)
-      actionpack (>= 7.0)
-      railties (>= 7.0)
     rest-client (2.0.2)
       http-cookie (>= 1.0.2, < 2.0)
       mime-types (>= 1.16, < 4.0)
@@ -546,8 +536,6 @@ GEM
     version_gem (1.1.10)
     vhd (0.0.4)
       bit-struct
-    warden (1.2.9)
-      rack (>= 2.0.9)
     web-console (4.2.1)
       actionview (>= 6.0.0)
       activemodel (>= 6.0.0)
@@ -577,6 +565,7 @@ DEPENDENCIES
   acts_as_commentable_with_threading
   acts_as_votable
   asset_sync
+  bcrypt (~> 3.1.7)
   bootsnap
   cancancan
   capistrano
@@ -588,7 +577,6 @@ DEPENDENCIES
   carrierwave (~> 2.0)
   cssbundling-rails
   debug
-  devise
   dotenv-rails
   fog-azure-rm!
   gretel

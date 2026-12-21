@@ -1,0 +1,29 @@
+ko:
+  activerecord:
+    attributes:
+      user:
+        remember_me: 로그인 정보 기억하기
+        password_challenge: 현재 비밀번호
+  auth:
+    unauthenticated: 계속하려면 로그인하거나 가입해야 합니다.
+    already_authenticated: 이미 로그인되어 있습니다.
+    too_many_attempts: 시도 횟수가 너무 많습니다. 잠시 후 다시 시도해주세요.
+    signed_in: 성공적으로 로그인 되었습니다.
+    signed_out: 성공적으로 로그아웃 되었습니다.
+    signed_up: 환영합니다! 성공적으로 가입 되었습니다.
+    updated: 계정이 성공적으로 수정되었습니다.
+    destroyed: 회원님의 계정이 성공적으로 탈퇴처리 되었습니다. 다시 볼 수 있기를 바랍니다.
+    omniauth_failure: 외부 계정으로 인증받지 못했습니다. 다시 시도해주세요.
+    forgot_password: 비밀번호를 잊으셨나요?
+    send_reset: 비밀번호 재설정 메일 받기
+    change_password: 비밀번호 변경
+    new_password: 새 비밀번호
+    new_password_confirmation: 새 비밀번호 확인
+    reset_instructions: 회원정보에 등록된 이메일 주소와 동일하면, 몇 분 안에 비밀번호 재설정 주소를 이메일로 받으실 수 있습니다.
+    invalid_token: 비밀번호 재설정 주소가 올바르지 않거나 만료되었습니다. 다시 요청해주세요.
+    password_updated: 성공적으로 비밀번호를 변경했습니다. 로그인 되었습니다.
+    mailer:
+      subject: 비밀번호 재설정 안내
+      greeting: "%{name}님"
+      instruction: 비밀번호를 바꾸려면 6시간 안에 아래 주소로 들어가세요.
+      ignore: 비밀번호 변경을 요청하지 않으셨다면 이 메일을 무시하십시오.

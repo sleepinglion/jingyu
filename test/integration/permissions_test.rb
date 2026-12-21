@@ -1,8 +1,6 @@
 require "test_helper"
 
 class PermissionsTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   SECRET = "아무도모르는본문".freeze
 
   setup do

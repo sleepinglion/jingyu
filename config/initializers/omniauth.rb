@@ -13,10 +13,21 @@ OmniAuth.config.before_request_phase = -> (env) do
   env['rack.session.options']['secure'] = true
 end
 
-Rails.application.config.middleware.use OmniAuth::Builder do
-  OmniAuth.config.allowed_request_methods = [:post, :get]
+OmniAuth.config.path_prefix = "/users/auth"
+OmniAuth.config.allowed_request_methods = [:post, :get]
+OmniAuth.config.silence_get_warning = true
+OmniAuth.config.on_failure = ->(env) { Users::OmniauthCallbacksController.action(:failure).call(env) }
 
-  # 또는 Redirect Path를 설정하고 싶다면(or if you want to customize your Redirect Path)
-  #provider :kakao, ENV['KAKAO_KEY'], {:redirect_path => '/users/auth/kakao/callback'}
+Rails.application.config.middleware.use OmniAuth::Builder do
+  provider :naver, ENV['NAVER_KEY'], ENV['NAVER_SECRET']
+  provider :facebook, ENV['FACEBOOK_APP_ID'], ENV['FACEBOOK_APP_SECRET']
+  provider :google_oauth2, ENV['GOOGLE_CLIENT_ID'], ENV['GOOGLE_CLIENT_SECRET']
+  provider :twitter, ENV['TWITTER_KEY'], ENV['TWITTER_SECRET'], scope: 'email'
   provider :github, ENV['GITHUB_KEY'], ENV['GITHUB_SECRET']
+  provider :apple, ENV['CLIENT_ID'], '', {
+    scope: 'email name',
+    team_id: ENV['TEAM_ID'],
+    key_id: ENV['KEY_ID'],
+    pem: ENV['PRIVATE_KEY']
+  }
 end

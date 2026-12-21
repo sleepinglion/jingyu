@@ -1,0 +1,6 @@
+<%= t("auth.mailer.greeting", name: @user.nickname) %>
+
+<%= t("auth.mailer.instruction") %>
+<%= edit_user_password_url(reset_password_token: @user.password_reset_token) %>
+
+<%= t("auth.mailer.ignore") %>

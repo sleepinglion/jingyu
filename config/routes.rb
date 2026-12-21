@@ -11,45 +11,34 @@ Rails.application.routes.draw do
   get 'tags/:tag', to: 'tags#index', as: :tag
   resources :comments, only: [:create, :destroy]
 
+  # 로그인, 가입, 비밀번호 재설정
+  scope '/users', module: 'users' do
+    get    'login',  to: 'sessions#new',     as: :new_user_session
+    post   'login',  to: 'sessions#create',  as: :user_session
+    delete 'logout', to: 'sessions#destroy', as: :destroy_user_session
 
-  # Admin 인증 라우트
-  devise_for :users, :controllers => { :omniauth_callbacks => 'users/omniauth_callbacks', :sessions => "users/sessions", :registrations => "users/registrations", :passwords => "users/passwords" }, :path_names => { :sign_up => 'new', :sign_in => 'login', :sign_out => 'logout' }
+    get    'new',  to: 'registrations#new',    as: :new_user_registration
+    get    'edit', to: 'registrations#edit',   as: :edit_user_registration
+    post   '/',    to: 'registrations#create', as: :user_registration
+    match  '/',    to: 'registrations#update', via: [:patch, :put]
+    delete '/',    to: 'registrations#destroy'
 
-  devise_scope :user do
-    get '/login', to: 'users/sessions#new', as: :login_redirect
-    delete '/logout', to: 'users/sessions#destroy', as: :logout_redirect
+    get    'password/new',  to: 'passwords#new',    as: :new_user_password
+    get    'password/edit', to: 'passwords#edit',   as: :edit_user_password
+    post   'password',      to: 'passwords#create', as: :user_password
+    match  'password',      to: 'passwords#update', via: [:patch, :put]
+
+    get    'auth/failure', to: 'omniauth_callbacks#failure'
+    match  'auth/:provider',          to: 'omniauth_callbacks#passthru', via: [:get, :post], as: :user_omniauth_authorize
+    match  'auth/:provider/callback', to: 'omniauth_callbacks#create',   via: [:get, :post], as: :user_omniauth_callback
   end
+  get    '/login',  to: 'users/sessions#new',     as: :login_redirect
+  delete '/logout', to: 'users/sessions#destroy', as: :logout_redirect
 
-  devise_for :admins,
-             class_name: "User",
-             skip: [:sessions, :registrations, :passwords, :omniauth_callbacks]
-
-  devise_scope :admin do
-    # ---- Sessions ----
-    get    'admins/login',  to: 'admins/sessions#new',     as: :new_admin_session
-    post   'admins/login',  to: 'admins/sessions#create',  as: :admin_session
-    delete 'admins/logout', to: 'admins/sessions#destroy', as: :destroy_admin_session
-
-    # ---- Registrations ----
-    get    'admins/sign_up',    to: 'admins/registrations#new',    as: :new_admin_registration
-    post   'admins',             to: 'admins/registrations#create', as: :admin_registration
-    get    'admins/edit',        to: 'admins/registrations#edit',   as: :edit_admin_registration
-    patch  'admins',             to: 'admins/registrations#update'
-    put    'admins',             to: 'admins/registrations#update'
-    delete 'admins',             to: 'admins/registrations#destroy'
-
-    # ---- Passwords ----
-    get   'admins/password/new',    to: 'admins/passwords#new',    as: :new_admin_password
-    post  'admins/password',        to: 'admins/passwords#create', as: :admin_password
-    get   'admins/password/edit',   to: 'admins/passwords#edit',   as: :edit_admin_password
-    patch 'admins/password',        to: 'admins/passwords#update'
-    put   'admins/password',        to: 'admins/passwords#update'
-
-    # ---- Confirmations (optional, 이메일 확인 등) ----
-    get   'admins/confirmation/new',  to: 'users/confirmations#new',    as: :new_admin_confirmation
-    post  'admins/confirmation',      to: 'users/confirmations#create', as: :admin_confirmation
-    get   'admins/confirmation',      to: 'users/confirmations#show'
-  end
+  # 관리자 로그인. 관리자도 users 테이블의 회원이다 (admin = true)
+  get    'admins/login',  to: 'admins/sessions#new',     as: :new_admin_session
+  post   'admins/login',  to: 'admins/sessions#create',  as: :admin_session
+  delete 'admins/logout', to: 'admins/sessions#destroy', as: :destroy_admin_session
 
   namespace :admin do
     root to: 'home#index'

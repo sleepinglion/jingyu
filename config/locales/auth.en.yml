@@ -1,0 +1,29 @@
+en:
+  activerecord:
+    attributes:
+      user:
+        remember_me: Remember me
+        password_challenge: Current password
+  auth:
+    unauthenticated: You need to sign in or sign up before continuing.
+    already_authenticated: You are already signed in.
+    too_many_attempts: Too many attempts. Try again later.
+    signed_in: Signed in successfully.
+    signed_out: Signed out successfully.
+    signed_up: Welcome! You have signed up successfully.
+    updated: You updated your account successfully.
+    destroyed: Bye! Your account was successfully cancelled. We hope to see you again soon.
+    omniauth_failure: Could not authenticate you with that account. Please try again.
+    forgot_password: Forgot your password?
+    send_reset: Send me a password reset link
+    change_password: Change my password
+    new_password: New password
+    new_password_confirmation: Confirm new password
+    reset_instructions: If your email address exists in our database, you will receive a password recovery link in a few minutes.
+    invalid_token: The password reset link is invalid or has expired. Please request a new one.
+    password_updated: Your password was changed successfully. You are now signed in.
+    mailer:
+      subject: Reset password instructions
+      greeting: "Hello %{name},"
+      instruction: Follow this link within 6 hours to change your password.
+      ignore: If you didn't request this, please ignore this email.

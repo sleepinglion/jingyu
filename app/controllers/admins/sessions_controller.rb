@@ -1,15 +1,16 @@
-class Admins::SessionsController < Devise::SessionsController
-    layout 'admin/login'
+# 관리자 로그인 화면. 로그인 처리는 일반 로그인과 같다
+class Admins::SessionsController < Users::SessionsController
+  layout 'admin/login'
 
-    protected
+  skip_before_action :require_guest
 
-    # 로그인 성공 후 이동할 경로
-    def after_sign_in_path_for(resource)
-        admin_root_path   # /admin 로 이동
-    end
+  private
 
-    # 로그아웃 후 이동할 경로
-    def after_sign_out_path_for(resource_or_scope)
-        new_admin_session_path  # /admins/login
-    end
+  def admin_login?
+    true
+  end
+
+  def after_logout_path
+    new_admin_session_path
+  end
 end

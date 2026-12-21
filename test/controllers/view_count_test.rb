@@ -1,8 +1,6 @@
 require "test_helper"
 
 class ViewCountTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   BROWSER = "Mozilla/5.0 (X11; Linux x86_64) Chrome/140.0"
 
   setup do

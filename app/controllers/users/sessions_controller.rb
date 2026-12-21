@@ -1,29 +1,46 @@
-class Users::SessionsController < Devise::SessionsController
+class Users::SessionsController < ApplicationController
   layout 'login'
+
+  before_action :require_guest, only: [:new, :create]
   before_action { @title = t(:login) }
+  rate_limit to: 10, within: 3.minutes, only: :create,
+             with: -> { redirect_to login_path_for_form, alert: t("auth.too_many_attempts") }
 
-  def after_sign_in_path_for(resource)
-    # admin 로그인 form에서 로그인했는지 확인
-    if params[:admin_login].present? && resource.admin?
-      admin_root_path
+  def new
+  end
+
+  def create
+    login = params.fetch(:user, {}).permit(:email, :password, :remember_me)
+    user = User.authenticate_by(email: login[:email].to_s, password: login[:password].to_s) if login[:password].present?
+
+    if user
+      start_session_for user, remember: login[:remember_me] == "1"
+      redirect_to after_login_path_for(user), notice: t("auth.signed_in"), status: :see_other
     else
-      root_path
+      redirect_to login_path_for_form, alert: "로그인 실패했습니다. 다시 시도해주세요.", status: :see_other
     end
   end
 
-  # 로그인 실패 시 실행될 액션
-  def failure
-    if params[:admin_login].present?
-      redirect_to new_admin_session_path, alert: "로그인 실패했습니다. 다시 시도해주세요."
-    else
-      redirect_to new_user_session_path, alert: "로그인 실패했습니다. 다시 시도해주세요."
-    end
+  def destroy
+    terminate_session
+    redirect_to after_logout_path, notice: t("auth.signed_out"), status: :see_other
   end
 
-  protected
+  private
 
-  # auth_options 를 오버라이드해서 실패 시 failure 액션 호출하도록 지정
-  def auth_options
-    { scope: resource_name, recall: "#{controller_path}#failure" }
+  def admin_login?
+    params[:admin_login].present?
+  end
+
+  def login_path_for_form
+    admin_login? ? new_admin_session_path : new_user_session_path
+  end
+
+  def after_login_path_for(user)
+    admin_login? && user.admin? ? admin_root_path : root_path
+  end
+
+  def after_logout_path
+    root_path
   end
 end

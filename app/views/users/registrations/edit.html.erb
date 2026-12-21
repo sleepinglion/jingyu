@@ -1,27 +1,27 @@
-<% picture = resource.user_pictures.detect(&:persisted?) || resource.user_pictures.first || resource.user_pictures.build %>
+<% picture = @user.user_pictures.detect(&:persisted?) || @user.user_pictures.first || @user.user_pictures.build %>
 <% current_picture = picture.persisted? && picture.picture? ? picture.picture : nil %>
 <section id="sl_account_edit" class="sl-account">
 	<div class="sl-account-profile">
 		<div class="sl-account-avatar">
 			<% if current_picture %>
-				<%= image_tag current_picture.medium_thumb.url, alt: resource.nickname_was %>
+				<%= image_tag current_picture.medium_thumb.url, alt: @user.nickname_was %>
 			<% else %>
-				<span aria-hidden="true"><%= resource.nickname_was.to_s.first %></span>
+				<span aria-hidden="true"><%= @user.nickname_was.to_s.first %></span>
 			<% end %>
 		</div>
 		<div class="sl-account-who">
-			<strong><%= resource.nickname_was %></strong>
-			<span><%= resource.email_was %></span>
+			<strong><%= @user.nickname_was %></strong>
+			<span><%= @user.email_was %></span>
 			<small>
-				<%= l resource.created_at.to_date, format: :long %> 가입
-				<% if resource.sign_in_count.to_i > 0 %> · 로그인 <%= resource.sign_in_count %>회<% end %>
+				<%= l @user.created_at.to_date, format: :long %> 가입
+				<% if @user.sign_in_count.to_i > 0 %> · 로그인 <%= @user.sign_in_count %>회<% end %>
 			</small>
 		</div>
 	</div>
 
-	<%= form_for resource, as: resource_name, url: registration_path(resource_name),
+	<%= form_for @user, as: :user, url: user_registration_path,
 	             html: { method: :put, multipart: true, class: 'sl-account-form' } do |f| %>
-		<%= render "users/shared/error_messages", resource: resource %>
+		<%= render "users/shared/error_messages", resource: @user %>
 
 		<div class="sl-account-card">
 			<h3>기본 정보</h3>
@@ -72,7 +72,7 @@
 				<div class="col-12 col-md-6">
 					<%= f.label :password, '새 비밀번호', class: 'form-label' %>
 					<%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', placeholder: '바꾸지 않으려면 비워 두세요' %>
-					<% if @minimum_password_length %><p class="form-text mb-0"><%= @minimum_password_length %>자 이상</p><% end %>
+					<p class="form-text mb-0">4자 이상</p>
 				</div>
 				<div class="col-12 col-md-6">
 					<%= f.label :password_confirmation, class: 'form-label' %>
@@ -96,7 +96,7 @@
 			<h3>회원 탈퇴</h3>
 			<p class="mb-0">탈퇴하면 계정과 함께 작성한 글이 모두 삭제되며 되돌릴 수 없습니다.</p>
 		</div>
-		<%= button_to '회원 탈퇴', registration_path(resource_name), method: :delete,
+		<%= button_to '회원 탈퇴', user_registration_path, method: :delete,
 		              class: 'btn btn-outline-danger',
 		              form: { data: { turbo_confirm: t(:delete_user_cascade_confirm) } } %>
 	</div>

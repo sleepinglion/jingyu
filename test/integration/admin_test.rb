@@ -1,8 +1,6 @@
 require "test_helper"
 
 class AdminTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     @admin = User.create!(email: "boss@example.com", nickname: "boss", password: "password123", admin: true)
     @member = User.create!(email: "member@example.com", nickname: "member", password: "password123")
@@ -114,11 +112,11 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_redirected_to admin_user_path(@member)
     @member.reload
     assert_equal "새이름", @member.nickname
-    assert @member.valid_password?("password123")
+    assert @member.authenticate("password123")
     assert_not @member.admin?
 
     patch admin_user_path(@member), params: { user: { password: "newpassword1", password_confirmation: "newpassword1" } }
-    assert @member.reload.valid_password?("newpassword1")
+    assert @member.reload.authenticate("newpassword1")
     patch admin_user_path(@member), params: { user: { nickname: "" } }
     assert_response :unprocessable_content
 
