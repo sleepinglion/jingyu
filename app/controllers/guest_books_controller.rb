@@ -77,8 +77,8 @@ class GuestBooksController < ApplicationController
         format.html { redirect_to @guest_book, :notice => @controller_name + t(:message_success_create) }
         format.json { render :json => @guest_book, :status => :created, :location => @guest_book }
       else
-        format.html { render :action => "new", status: :unprocessable_entity }
-        format.json { render :json => @guest_book.errors, :status => :unprocessable_entity }
+        format.html { render :action => "new", status: :unprocessable_content }
+        format.json { render :json => @guest_book.errors, :status => :unprocessable_content }
       end
     end
   end
@@ -91,8 +91,8 @@ class GuestBooksController < ApplicationController
         format.html { redirect_to @guest_book, :notice => @controller_name + t(:message_success_update) }
         format.json { head :ok }
       else
-        format.html { render :action => "edit", status: :unprocessable_entity }
-        format.json { render :json => @guest_book.errors, :status => :unprocessable_entity }
+        format.html { render :action => "edit", status: :unprocessable_content }
+        format.json { render :json => @guest_book.errors, :status => :unprocessable_content }
       end
     end
   end

@@ -204,7 +204,7 @@ module JsonLdHelper
         {
           "@type": "ListItem",
           "position": idx + 1,
-          "name": strip_tags(link.text.to_s),
+          "name": plain_text(link.text),
           "item": absolute_seo_url(link.url)
         }
       end
@@ -226,7 +226,7 @@ module JsonLdHelper
     if content.respond_to?(:to_plain_text)
       content.to_plain_text.squish
     else
-      strip_tags(content.to_s).squish
+      plain_text(content).squish
     end
   end
 

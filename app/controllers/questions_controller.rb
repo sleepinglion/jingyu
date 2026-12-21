@@ -81,8 +81,8 @@ class QuestionsController < ApplicationController
         format.html { redirect_to @question, :notice=> @controller_name +t(:message_success_create)}
         format.json { render :json => @question, :status => :created, :location => @question }
       else
-        format.html { render :action => "new", status: :unprocessable_entity }
-        format.json { render :json => @question.errors, :status => :unprocessable_entity }
+        format.html { render :action => "new", status: :unprocessable_content }
+        format.json { render :json => @question.errors, :status => :unprocessable_content }
       end
     end
   end
@@ -95,8 +95,8 @@ class QuestionsController < ApplicationController
         format.html { redirect_to @question, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render :action => "edit", status: :unprocessable_entity }
-        format.json { render :json => @question.errors, :status => :unprocessable_entity }
+        format.html { render :action => "edit", status: :unprocessable_content }
+        format.json { render :json => @question.errors, :status => :unprocessable_content }
       end
     end
   end

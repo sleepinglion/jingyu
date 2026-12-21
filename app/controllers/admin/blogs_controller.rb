@@ -59,8 +59,8 @@ class Admin::BlogsController < Admin::AdminController
       else
         @blog.build_blog_picture
 
-        format.html { render action: 'new', status: :unprocessable_entity }
-        format.json { render json: @blog.errors, status: :unprocessable_entity }
+        format.html { render action: 'new', status: :unprocessable_content }
+        format.json { render json: @blog.errors, status: :unprocessable_content }
       end
     end
   end
@@ -73,8 +73,8 @@ class Admin::BlogsController < Admin::AdminController
         format.html { redirect_to [:admin, @blog], notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @blog }
       else
-        format.html { render action: 'edit', status: :unprocessable_entity }
-        format.json { render json: @blog.errors, status: :unprocessable_entity }
+        format.html { render action: 'edit', status: :unprocessable_content }
+        format.json { render json: @blog.errors, status: :unprocessable_content }
       end
     end
   end

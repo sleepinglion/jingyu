@@ -35,8 +35,8 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to admin_notice_path(@admin_notice), notice: @controller_name +t(:message_success_create)}
         format.json { render action: 'show', status: :created, location: @admin_notice }
       else
-        format.html { render action: 'new', status: :unprocessable_entity }
-        format.json { render json: @admin_notice.errors, status: :unprocessable_entity }
+        format.html { render action: 'new', status: :unprocessable_content }
+        format.json { render json: @admin_notice.errors, status: :unprocessable_content }
       end
     end
   end
@@ -49,8 +49,8 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to admin_notice_path(@admin_notice), notice: @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: 'edit', status: :unprocessable_entity }
-        format.json { render json: @admin_notice.errors, status: :unprocessable_entity }
+        format.html { render action: 'edit', status: :unprocessable_content }
+        format.json { render json: @admin_notice.errors, status: :unprocessable_content }
       end
     end
   end

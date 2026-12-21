@@ -31,8 +31,8 @@ http://localhost:3000
 
 ## 📌 Server Requirements
 
-[Rails](http://rubyonrails.org/) version 7 or newer is recommended.
-> Rails 7 이상 환경을 권장합니다.
+[Rails](http://rubyonrails.org/) version 8.1 or newer and Ruby 3.2 or newer are required.
+> Rails 8.1 이상, Ruby 3.2 이상 환경이 필요합니다.
 
 ## 🛠 Tech Stack
 

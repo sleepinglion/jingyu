@@ -46,8 +46,8 @@ class NoticesController < ApplicationController
         format.html { redirect_to @notice, notice: @controller_name +t(:message_success_create)}
         format.json { render action: 'show', status: :created, location: @notice }
       else
-        format.html { render action: 'new', status: :unprocessable_entity }
-        format.json { render json: @notice.errors, status: :unprocessable_entity }
+        format.html { render action: 'new', status: :unprocessable_content }
+        format.json { render json: @notice.errors, status: :unprocessable_content }
       end
     end
   end
@@ -60,8 +60,8 @@ class NoticesController < ApplicationController
         format.html { redirect_to @notice, notice: @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: 'edit', status: :unprocessable_entity }
-        format.json { render json: @notice.errors, status: :unprocessable_entity }
+        format.html { render action: 'edit', status: :unprocessable_content }
+        format.json { render json: @notice.errors, status: :unprocessable_content }
       end
     end
   end

@@ -42,7 +42,7 @@ class AdminTest < ActionDispatch::IntegrationTest
                    [record.title, record.content.to_plain_text, record.enable, record.user_id]
 
       patch polymorphic_path([:admin, record]), params: { key => { title: "" } }
-      assert_response :unprocessable_entity
+      assert_response :unprocessable_content
       assert_difference("#{model}.count", -1) { delete polymorphic_path([:admin, record]) }
       assert_redirected_to polymorphic_path([:admin, model])
     end
@@ -54,7 +54,7 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_no_difference("Gallery.count") do
       post admin_galleries_path, params: { gallery: { title: "사진없는글", content: "x", gallery_category_id: @gallery_category.id } }
     end
-    assert_response :unprocessable_entity
+    assert_response :unprocessable_content
 
     post admin_galleries_path, params: { gallery: { title: "새사진입니다", content: "설명", gallery_category_id: @gallery_category.id, photo: photo } }
     gallery = Gallery.order(:id).last
@@ -120,7 +120,7 @@ class AdminTest < ActionDispatch::IntegrationTest
     patch admin_user_path(@member), params: { user: { password: "newpassword1", password_confirmation: "newpassword1" } }
     assert @member.reload.valid_password?("newpassword1")
     patch admin_user_path(@member), params: { user: { nickname: "" } }
-    assert_response :unprocessable_entity
+    assert_response :unprocessable_content
 
     post admin_users_path, params: { user: { nickname: "추가회원", email: "new@example.com", password: "password123", password_confirmation: "password123" } }
     user = User.find_by!(email: "new@example.com")

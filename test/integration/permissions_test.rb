@@ -157,7 +157,7 @@ class PermissionsTest < ActionDispatch::IntegrationTest
     assert_equal "고친본문", record.content.to_plain_text
     assert_equal author.id, record.user_id
     patch polymorphic_path(record), params: { key => { title: "" } }
-    assert_response :unprocessable_entity
+    assert_response :unprocessable_content
     assert_difference("#{record.class}.count", -1) { delete polymorphic_path(record) }
   end
 end

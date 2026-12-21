@@ -67,8 +67,8 @@ class Admin::GalleriesController < Admin::AdminController
         format.html { redirect_to admin_gallery_url(@gallery), notice: @controller_name +t(:message_success_create)}
         format.json { render :json => @gallery, :status => :created, :location => @gallery }
       else
-        format.html { render :action => "new", status: :unprocessable_entity }
-        format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
+        format.html { render :action => "new", status: :unprocessable_content }
+        format.json { render :json => @gallery.errors, :status => :unprocessable_content }
       end
     end
   end
@@ -81,8 +81,8 @@ class Admin::GalleriesController < Admin::AdminController
         format.html { redirect_to admin_galleries_url, notice: @controller_name +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render :action => "edit", status: :unprocessable_entity }
-        format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
+        format.html { render :action => "edit", status: :unprocessable_content }
+        format.json { render :json => @gallery.errors, :status => :unprocessable_content }
       end
     end
   end

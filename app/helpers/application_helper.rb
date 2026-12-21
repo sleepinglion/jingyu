@@ -1,4 +1,10 @@
 module ApplicationHelper
+  # 태그를 뺀 일반 텍스트. Rails 8.1 의 strip_tags 는 따옴표까지 &#39; 로 바꿔서 돌려주므로 원래 글자로 되돌린다
+  # html_safe 가 아니므로 출력할 때 이스케이프된다
+  def plain_text(html)
+    CGI.unescapeHTML(strip_tags(html.to_s).to_str)
+  end
+
   def link_to_home
     link_to('홈', root_path, :title => '홈으로')
   end

@@ -64,7 +64,7 @@ class ApplicationController < ActionController::Base
     return nil if value.blank?
 
     text = value.respond_to?(:to_plain_text) ? value.to_plain_text : value.to_s
-    text = ActionController::Base.helpers.strip_tags(text).squish
+    text = helpers.plain_text(text).squish
     text.truncate(length, separator: ' ', omission: '…')
   end
   helper_method :seo_text

@@ -50,8 +50,8 @@ class Admin::BlogCategoriesController < Admin::AdminController
         format.html { redirect_to admin_blog_category_path(@blog_category), notice: @controller_name +t(:message_success_create)}
         format.json { render json: @blog_category, status: :created, location: @blog_category }
       else
-        format.html { render action: "new", status: :unprocessable_entity }
-        format.json { render json: @blog_category.errors, status: :unprocessable_entity }
+        format.html { render action: "new", status: :unprocessable_content }
+        format.json { render json: @blog_category.errors, status: :unprocessable_content }
       end
     end
   end
@@ -64,8 +64,8 @@ class Admin::BlogCategoriesController < Admin::AdminController
         format.html { redirect_to admin_blog_category_path(@blog_category), notice: @controller_name +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render action: "edit", status: :unprocessable_entity }
-        format.json { render json: @blog_category.errors, status: :unprocessable_entity }
+        format.html { render action: "edit", status: :unprocessable_content }
+        format.json { render json: @blog_category.errors, status: :unprocessable_content }
       end
     end
   end

@@ -6,15 +6,19 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+# omniauth-rails_csrf_protection 이 Rails 8.1 에서 ActionController::Base 를 오토로더보다 먼저 로드해서
+# impressionist 2.0.0 이 자기 컨트롤러 모듈을 찾지 못한다. 그래서 직접 먼저 로드한다
+require Impressionist::Engine.root.join("app/controllers/impressionist_controller").to_s
+
 module Jingyu
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.1
+    config.load_defaults 8.1
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w(assets tasks))
+    config.autoload_lib(ignore: %w[assets tasks])
     config.time_zone = 'Seoul'
 
     # .env 에 아래 값이 모두 있을 때만 Azure 저장소를 쓴다. 없으면 업로드와 화면 파일을 서버에 둔다

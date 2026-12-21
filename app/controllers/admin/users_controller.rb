@@ -53,8 +53,8 @@ class Admin::UsersController < Admin::AdminController
         format.html { redirect_to admin_user_path(@admin_user), notice: @controller_name +t(:message_success_create) }
         format.json { render json: @admin_user, status: :created, location: admin_user_url(@admin_user) }
       else
-        format.html { render action: "new", status: :unprocessable_entity }
-        format.json { render json: @admin_user.errors, status: :unprocessable_entity }
+        format.html { render action: "new", status: :unprocessable_content }
+        format.json { render json: @admin_user.errors, status: :unprocessable_content }
       end
     end
   end
@@ -67,8 +67,8 @@ class Admin::UsersController < Admin::AdminController
         format.html { redirect_to admin_user_path(@admin_user), notice: @controller_name +t(:message_success_update) }
         format.json { head :no_content }
       else
-        format.html { render action: "edit", status: :unprocessable_entity }
-        format.json { render json: @admin_user.errors, status: :unprocessable_entity }
+        format.html { render action: "edit", status: :unprocessable_content }
+        format.json { render json: @admin_user.errors, status: :unprocessable_content }
       end
     end
   end
