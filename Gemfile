@@ -43,7 +43,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 gem 'cancancan'
 gem 'kaminari'
-gem 'carrierwave', '~> 2.0'
+gem 'carrierwave', '~> 2.2', '>= 2.2.7'
 #gem 'aws-sdk-s3'
 #gem 'fog-aws'
 #gem 'fog-oracle'
