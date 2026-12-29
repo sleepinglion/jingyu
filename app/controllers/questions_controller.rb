@@ -8,8 +8,7 @@ class QuestionsController < ApplicationController
   before_action -> { authorize! :destroy, @question }, only: [:destroy]
   count_views :question
 
-  def initialize(*params)
-    super(*params)
+  before_action do
     @title = t('activerecord.models.question')
     @meta_description = t(:meta_description_question)
   end

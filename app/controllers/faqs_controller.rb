@@ -5,8 +5,7 @@ class FaqsController < ApplicationController
   before_action :set_faq, only: [:show]
   count_views :faq
 
-  def initialize(*params)
-    super(*params)
+  before_action do
     @controller_name=t('activerecord.models.faq')
     @title=t('activerecord.models.faq')
     @meta_description=t(:meta_description_faq)

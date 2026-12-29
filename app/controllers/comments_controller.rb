@@ -15,9 +15,9 @@ class CommentsController < ApplicationController
     respond_to do |format|
       if @comment.save
         make_child_comment
-        format.html  { redirect_to(request.referrer, :notice => '댓글이 작성되었습니다.') }
+        format.html  { redirect_to(request.referrer, :notice => t('ui.comment_created')) }
       else
-        format.html  { redirect_to(request.referrer, :alert => '댓글 내용을 작성해주세요.') }
+        format.html  { redirect_to(request.referrer, :alert => t('ui.comment_blank')) }
       end
     end
   end
@@ -27,12 +27,12 @@ class CommentsController < ApplicationController
 
     # 본인 댓글 또는 관리자만 삭제 가능
     unless @comment && (@comment.user_id == current_user.id || current_user.admin?)
-      return redirect_back(fallback_location: root_path, alert: '삭제 권한이 없습니다.')
+      return redirect_back(fallback_location: root_path, alert: t('ui.comment_delete_denied'))
     end
 
     @comment.delete
     respond_to do |format|
-      format.html { redirect_back(fallback_location: root_path, notice: '댓글이 삭제되었습니다.') }
+      format.html { redirect_back(fallback_location: root_path, notice: t('ui.comment_deleted')) }
       format.js
     end
   end

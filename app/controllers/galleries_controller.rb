@@ -8,8 +8,7 @@ class GalleriesController < ApplicationController
   before_action -> { authorize! :destroy, @gallery }, only: [:destroy]
   count_views :gallery
 
-  def initialize(*params)
-    super(*params)
+  before_action do
     @controller_name = t('activerecord.models.gallery')
     @title = t('activerecord.models.gallery')
     @meta_description = t(:meta_description_gallery)
@@ -45,7 +44,7 @@ class GalleriesController < ApplicationController
     # 첫 번째 카테고리는 /galleries 와 같은 내용이므로 canonical 을 /galleries 로 통일
     if @gallery_category_id == @gallery_categories[0].id
       page = params[:page].to_i
-      @meta_url = "#{t(:site_full_url)}#{galleries_path(page: (page if page > 1))}"
+      @meta_url = "#{t(:site_full_url)}#{galleries_path(page: (page if page > 1), locale: nil)}"
     end
 
     respond_to do |format|
@@ -66,7 +65,7 @@ class GalleriesController < ApplicationController
       @title = @gallery.title
       @meta_description = @gallery.content.presence || @gallery.title
       category_title = @gallery_categories.find { |c| c.id == @gallery_category_id }&.title
-      @meta_description_more = "#{[category_title, @gallery.title].compact.join(' - ')} 사진. #{t(:meta_description_gallery)}"
+      @meta_description_more = t('ui.photo_description', title: [category_title, @gallery.title].compact.join(' - '), more: t(:meta_description_gallery))
       @meta_image = og_image_url_for(@gallery.photo) if @gallery.photo.present?
     end
   end

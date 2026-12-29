@@ -9,7 +9,7 @@
   <span class="none" itemprop="gender"><%=user.gender %></span>
   <% end %>
   <% if user.birth_date? %>
-  <span class="none" itemprop="birthDate" datetime="<%=user.birthdate %>"><%=user.birthdate %></span>
+  <span class="none" itemprop="birthDate" datetime="<%=user.birth_date.to_date %>"><%=user.birth_date.to_date %></span>
   <% end %>
   <% if user.job? %>
   <span class="none" itemprop="jobTitle"><%=user.job %></span>

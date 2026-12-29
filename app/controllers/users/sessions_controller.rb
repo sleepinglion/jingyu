@@ -17,7 +17,7 @@ class Users::SessionsController < ApplicationController
       start_session_for user, remember: login[:remember_me] == "1"
       redirect_to after_login_path_for(user), notice: t("auth.signed_in"), status: :see_other
     else
-      redirect_to login_path_for_form, alert: "로그인 실패했습니다. 다시 시도해주세요.", status: :see_other
+      redirect_to login_path_for_form, alert: t("ui.login_failed"), status: :see_other
     end
   end
 

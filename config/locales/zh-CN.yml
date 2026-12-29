@@ -1,96 +1,182 @@
 zh-CN:
-  application_name : '웹프로그래머 잠자는사자의 집'
-  meta_description : '깨끗한웹을 꿈꾸는 웹프로그래머 잠자는사자의 집입니다.'
-  meta_description_intro : '웹프로그래머 잠자는사자를 여러분께 소개합니다.'
-  meta_description_about : '웹프로그래머 잠자는 사자의 집소개'
-  meta_description_blog : '웹프로그래머 잠자는사자의 블로그'
-  meta_description_gallery : '웹프로그래머 잠자는사자의 사진첩'
-  meta_description_question : '웹프로그래머 잠자는사자에게 질문 , 요청'
-  meta_description_portfolio : '웹프로그래머 잠자는사자의 포트폴리오'
-  meta_description_guest_book : '웹프로그래머 잠자는사자의 방명록'
-  meta_keywords : '정종호,웹프로그래머,웹표준,퍼블리셔,웹개발,리눅스,html,html5,javascript,php,ruby,rails,레일즈,퍼블리싱,publishing,잠자는사자,SL,SleepingLion,Sleeping-Lion'
-  meta_image : 'http://images.sleepinglion.pe.kr/sl.jpg'
-  meta_url : 'http://www.sleepinglion.pe.kr'
-  title_separator : '-'
-
-  korean : '한국어'
-  english : '영어'
-  french : '프랑스어'
-  chineses : '중국어'
-  japanese : '일본어'
-  change_language : '언어바꾸기'
-
-  home : '홈'
-  home_title : '잠자는사자의 집'
-  welcome : '님 환영합니다.'
-  search : '검색'
-  ad : '광고'
-  login : '로그인'
-  logout : '로그아웃'
-  confirm : '확인'
-  sign : '서명하기'
-  image : '이미지'
-  status : '상태'
-  status_use : '사용중'
-  status_stop : '중지'
-  flag_true : '사용'
-  flag_false : '중지'
-  no_data : '글이 없습니다.'
-  all_category : '전체'
-
-  home_main_title : '웹프로그래머 잠자는-사자입니다.'
-  home_main_description : '잠자는사자의 사자굴에 오신것을 환영합니다.'
-
-  success_title : '축하합니다!!'
-  message_success_create : '이(가) 성공적으로  등록되었습니다.'
-  message_success_update : '이(가) 성공적으로  수정되었습니다.'
-
-  label_name : '작성자'
-  label_email : '이메일'
-  label_password : '비밀번호'
-  label_name : '작성자'
-  label_title : '제목'
-  label_count : '조회수'
-  label_comment : '댓글수'
-  label_compliment_category : '칭찬은행'
-  label_report_category : '피해유형'
-  label_created_at : '등록일시'
-  label_updated_at : '수정일시'
-
-  action_index : '목록'
-  action_show : '상세'
-  action_edit : '수정'
-  action_new : '생성'
-  link_delete_admin : '계정삭제 '
-  link_list : '목록으로'
-  link_new : '새로작성'
-  link_show : '상세보기'
-  link_edit : '수정'
-  link_delete : '삭제'
-  link_more : '더보기'
-  link_back : '뒤로'
-  link_home : '홈으로'
-
-  delete_confirm : '정말로삭제합니까?'
-  delete_cascade_confirm : "중대 경고!!\n이 항목을 삭제할 경우 이 항목뿐아니라 이 항목의 정보를 포함하는 모든 데이터가 삭제됩니다.\n그래도 진행하시겠습니까?"
-  delete_user_cascade_confirm : "정말로 탈퇴하겠습니까? \n 탈퇴할 경우 본인이 작성한 모든 내용 또한 연관삭제됩니다."
-
-  ckeditor:
-    page_title: "CKEditor Files Manager"
-    confirm_delete: "파일을 지웁니까?"
-    buttons:
-      cancel: "취소"
-      upload: "업로드"
-      delete: "삭제"
-
-  theme_toggle: '切换主题'
-  views :
-    pagination :
-      truncate : '&nbsp;...&nbsp;'
-      previous : '上一页'
-      last : '最后一页'
-      next : '下一页'
-      first : '第一页'
+  application_name: "Jeong Jingyu之家"
+  service_name: "Jeong Jingyu之家"
+  application_address: "韩国京畿道水原市练武洞"
+  application_description: "法律并不禁止擅自转载或复制本网站。"
+  meta_description: "来自韩国长水的Jeong Jingyu的博客。通过照片和故事分享环境技术、乒乓球、家庭与日常、政治与历史等方面的个人经历和想法。"
+  meta_description_intro: "介绍来自韩国长水的Jeong Jingyu：一位爱玩、爱捡旧物、爱说谎却总被识破的可爱退休老人。"
+  meta_description_blog: "Jeong Jingyu的博客。配以照片，介绍环境技术与乒乓球经验、对政治和历史的思考，以及家庭与日常故事。"
+  meta_description_gallery: "Jeong Jingyu的相册。欣赏家庭、日常、乒乓球、旅行等记录生活与回忆的照片和故事。"
+  meta_description_question: "欢迎向Jeong Jingyu提问或留言，可围绕环境技术、乒乓球、家庭故事以及博客和相册内容进行交流。"
+  meta_description_faq: "Jeong Jingyu的常见问题。汇总有关环境技术、乒乓球、日常和博客的常见问题与解答。"
+  meta_description_guest_book: "Jeong Jingyu的留言簿。访问博客和相册的朋友可以在此留言交流，分享故事与回忆。"
+  meta_description_notice: "Jeong Jingyu之家的公告。汇总博客、相册、问答和留言簿的使用说明与最新消息。"
+  no_permission: "您没有权限。"
+  login_first: "请先登录。"
+  meta_image: "https://www.jingyu.pe.kr/images/og_default_intl.jpg"
+  meta_url: "https://www.jingyu.pe.kr"
+  title_separator: "-"
+  default_title: "环境技术人Jeong Jingyu的政治社会、历史、乒乓球与家庭博客"
+  site_full_url: "https://www.jingyu.pe.kr"
+  jedaeroweb: "Jedaeroweb"
+  home: "首页"
+  home_title: "Jeong Jingyu之家"
+  welcome: "，欢迎您！"
+  search: "搜索"
+  ad: "广告"
+  confirm: "确认"
+  sign: "签名"
+  image: "图片"
+  status: "状态"
+  status_use: "使用中"
+  status_stop: "已停止"
+  flag_true: "启用"
+  flag_false: "停用"
+  no_data: "暂无内容。"
+  all: "全部"
+  all_category: "全部"
+  display: "显示"
+  hidden: "隐藏"
+  new_user: "注册"
+  new_answer: "回答"
+  theme: "主题"
+  theme_toggle: "切换主题"
+  light: "浅色"
+  dark: "深色"
+  auto: "自动"
+  login_page: "登录页面"
+  login_title: "管理员登录"
+  email: "邮箱"
+  password: "密码"
+  login_p_email: "请输入邮箱"
+  login_p_password: "请输入密码"
+  login: "登录"
+  logout: "退出登录"
+  delete_user: "注销账号"
+  account_edit_title: "修改会员信息"
+  home_main_title: "欢迎来到Jeong Jingyu之家。"
+  home_main_description: "我是Jingyu"
+  success_title: "恭喜！"
+  message_success_create: "已成功发布。"
+  message_success_update: "已成功修改。"
+  label_number: "编号"
+  label_name: "作者"
+  label_email: "邮箱"
+  label_password: "密码"
+  label_title: "标题"
+  label_count: "浏览量"
+  label_comment: "评论数"
+  label_answer: "是否已回答"
+  label_photo: "照片"
+  label_manage: "管理"
+  label_created_at: "发布时间"
+  label_updated_at: "修改时间"
+  action_index: "列表"
+  action_show: "详情"
+  action_edit: "修改"
+  action_new: "新建"
+  link_delete_admin: "删除账号"
+  link_list: "返回列表"
+  link_new: "发布"
+  link_show: "查看"
+  link_edit: "修改"
+  link_delete: "删除"
+  link_more: "更多"
+  link_back: "返回"
+  link_home: "首页"
+  link_new_blog_comment_form: "发表评论"
+  add: "新建"
+  edit: "修改"
+  delete: "删除"
+  manage: "管理"
+  not_insert: "未填写"
+  there_are_n_blog_categories: "共有<strong class=\"mark\">%{count}</strong>条博客分类"
+  there_are_n_blogs: "共有<strong class=\"mark\">%{count}</strong>条博客文章"
+  there_are_n_galleries: "共有<strong class=\"mark\">%{count}</strong>条照片"
+  there_are_n_gallery_categories: "共有<strong class=\"mark\">%{count}</strong>条相册分类"
+  there_are_n_questions: "共有<strong class=\"mark\">%{count}</strong>条问题"
+  there_are_n_guest_books: "共有<strong class=\"mark\">%{count}</strong>条留言"
+  there_are_n_notices: "共有<strong class=\"mark\">%{count}</strong>条公告"
+  answer: "已回答"
+  no_answer: "未回答"
+  delete_confirm: "确定要删除吗？"
+  delete_cascade_confirm: "严重警告！\n删除此项目将同时删除包含其信息的所有数据。\n确定要继续吗？"
+  delete_user_cascade_confirm: "确定要注销账号吗？\n您发布的所有内容也将一并删除。"
+  admin:
+    application_address: "SL web factory"
+  admin_menu:
+    menu_user: "用户管理"
+    menu_blog: "博客管理"
+    menu_gallery: "相册管理"
+    menu_board: "论坛管理"
+  views:
+    pagination:
+      truncate: "&nbsp;...&nbsp;"
+      previous: "上一页"
+      last: "最后一页"
+      next: "下一页"
+      first: "第一页"
+  ui:
+    menu: "菜单"
+    main_menu: "主菜单"
+    open_menu: "打开菜单"
+    close: "关闭"
+    language: "语言"
+    anonymous: "匿名"
+    page_suffix: "(第%{page}页)"
+    category_nav: "%{name}分类"
+    related_posts: "相关文章"
+    history: "简历"
+    secret_post: "私密帖子"
+    secret_post_notice: "这是私密帖子。"
+    tag_description: "标签“%{tag}”的文章列表。%{more}"
+    category_description: "%{category}分类的文章列表。%{more}"
+    photo_description: "照片：%{title}。%{more}"
+    comments: "评论"
+    comment_placeholder: "请留下评论"
+    comment_submit: "发表评论"
+    reply_submit: "发表回复"
+    comment_delete: "删除"
+    comment_delete_confirm: "确定要删除吗？"
+    comment_created: "评论已发表。"
+    comment_blank: "请填写评论内容。"
+    comment_deleted: "评论已删除。"
+    comment_delete_denied: "您没有删除权限。"
+    login_failed: "登录失败，请重试。"
+    login_intro: "登录后即可发表评论和帖子"
+    or: "或"
+    login_with_email: "没有社交账号 · 使用邮箱登录"
+    not_a_member: "还不是会员？"
+    remember_confirm: "登录状态将保持一个月，请勿在公共电脑上使用。\n要记住登录信息吗？"
+    sns_login: "使用社交账号快捷登录"
+    sns_title:
+      google: "使用Google登录，无需注册"
+      github: "使用GitHub登录，无需注册"
+      facebook: "使用Facebook登录，无需注册"
+      twitter: "使用Twitter登录，无需注册"
+    sns_continue:
+      google: "使用Google继续"
+      github: "使用GitHub继续"
+      facebook: "使用Facebook继续"
+      twitter: "使用Twitter继续"
+    robot_blocked: "已拦截机器人"
+    required_fields: "必填项"
+    optional_fields: "选填项"
+    save: "保存"
+    joined_on: "%{date} 加入"
+    login_count: "登录%{count}次"
+    basic_info: "基本信息"
+    description_placeholder: "用一句话介绍自己"
+    profile_photo: "头像"
+    photo_help: "支持JPG、PNG、WEBP图片，将裁剪为正方形显示。"
+    delete_photo: "删除照片"
+    login_info: "登录信息"
+    login_info_help: "仅在更改邮箱或密码时需要输入当前密码，其他项目无需密码即可保存。"
+    new_password: "新密码"
+    new_password_placeholder: "不修改请留空"
+    password_min: "至少4个字符"
+    delete_account: "注销账号"
+    delete_account_help: "注销后，账号及您发布的所有内容都将被删除，且无法恢复。"
 
   date:
     abbr_day_names:
@@ -212,6 +298,11 @@ zh-CN:
       too_long: 过长（最长为 %{count} 个字符）
       too_short: 过短（最短为 %{count} 个字符）
       wrong_length: 长度非法（必须为 %{count} 个字符）
+      expired: 已过期，请重新申请
+      not_found: 未找到
+      already_confirmed: 已确认，请尝试登录
+      not_locked: 未被锁定
+      not_saved: "有 %{count} 个错误，%{resource}无法保存："
     template:
       body: 如下字段出现错误：
       header:
@@ -290,3 +381,107 @@ zh-CN:
   activerecord:
     errors:
       <<: *errors
+    models:
+      intro: "Jeong Jingyu"
+      blog_category: "博客分类"
+      blog: "博客"
+      gallery_category: "相册分类"
+      gallery: "相册"
+      notice: "公告"
+      question: "问答"
+      guest_book: "留言簿"
+      faq_category: "FAQ分类"
+      faq: "FAQ"
+      history: "简历"
+      user: "会员"
+      tag: "标签"
+    attributes:
+      admin:
+        name: "姓名"
+        email: "邮箱"
+        password: "密码"
+        password_confirmation: "确认密码"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      intro:
+        title: "标题"
+        description: "说明"
+      intro_photo:
+        title: "标题"
+        photo: "照片"
+      blog_category:
+        title: "标题"
+        blogs_count: "文章数"
+        enable: "显示"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      blog:
+        blog_category_id: "分类"
+        title: "标题"
+        photo: "照片"
+        description: "说明"
+        content: "内容"
+        count: "浏览量"
+        blog_comments_count: "评论数"
+        enable: "显示"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      blog_picture:
+        picture: "照片"
+      gallery_category:
+        title: "标题"
+        galleries_count: "照片数"
+        enable: "显示"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      gallery:
+        gallery_category_id: "分类"
+        title: "标题"
+        photo: "照片"
+        location: "地点"
+        content: "内容"
+        enable: "显示"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      guest_book:
+        name: "姓名"
+        password: "密码"
+        title: "标题"
+        count: "浏览量"
+        enable: "显示"
+        content: "内容"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      question:
+        user_id: "用户"
+        password: "密码"
+        title: "标题"
+        secret: "私密"
+        count: "浏览量"
+        enable: "显示"
+        content: "内容"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      notice:
+        title: "标题"
+        count: "浏览量"
+        enable: "显示"
+        content: "内容"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+      user:
+        nickname: "名字"
+        sign_in_count: "登录次数"
+        alternate_name: "别名"
+        email: "邮箱"
+        password: "密码"
+        password_confirmation: "确认密码"
+        current_password: "当前密码"
+        photo: "照片"
+        gender: "性别"
+        description: "说明"
+        url: "个人主页"
+        job_title: "职业"
+        enable: "显示"
+        created_at: "创建日期"
+        updated_at: "修改日期"

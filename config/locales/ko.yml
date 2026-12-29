@@ -132,6 +132,71 @@ ko:
 
   ########## intro end ##########
 
+  account_edit_title : '회원정보 수정'
+
+  # 화면에 쓰는 짧은 문구
+  ui:
+    menu: "메뉴"
+    main_menu: "주 메뉴"
+    open_menu: "메뉴 열기"
+    close: "닫기"
+    language: "언어"
+    anonymous: "익명"
+    page_suffix: "(%{page}페이지)"
+    category_nav: "%{name} 카테고리"
+    related_posts: "관련 글"
+    history: "약력"
+    secret_post: "비밀글"
+    secret_post_notice: "비밀글입니다."
+    tag_description: "'%{tag}' 태그가 달린 글 목록입니다. %{more}"
+    category_description: "%{category} 카테고리 글 목록입니다. %{more}"
+    photo_description: "%{title} 사진. %{more}"
+    comments: "댓글"
+    comment_placeholder: "댓글을 남겨주세요"
+    comment_submit: "댓글 작성"
+    reply_submit: "답댓글 작성"
+    comment_delete: "지우기"
+    comment_delete_confirm: "정말로 지우시겠습니까?"
+    comment_created: "댓글이 작성되었습니다."
+    comment_blank: "댓글 내용을 작성해주세요."
+    comment_deleted: "댓글이 삭제되었습니다."
+    comment_delete_denied: "삭제 권한이 없습니다."
+    login_failed: "로그인 실패했습니다. 다시 시도해주세요."
+    login_intro: "로그인하고 댓글과 글을 남겨보세요"
+    or: "또는"
+    login_with_email: "SNS계정 없음 · 이메일로 로그인"
+    not_a_member: "아직 회원이 아니신가요?"
+    remember_confirm: "1달간 로그인이 유지 됩니다. 공공장소 PC에서 사용 주의\n  로그인 정보 기억하시겠습니까?"
+    sns_login: "SNS계정으로 간편로그인"
+    sns_title:
+      google: "구글로 회원가입없이 사용합니다"
+      github: "깃헙으로 회원가입없이 사용합니다"
+      facebook: "페이스북으로 회원가입없이 사용합니다"
+      twitter: "트위터로 회원가입없이 사용합니다"
+    sns_continue:
+      google: "구글로 계속하기"
+      github: "깃헙으로 계속하기"
+      facebook: "페이스북으로 계속하기"
+      twitter: "트위터로 계속하기"
+    robot_blocked: "로봇 차단됨"
+    required_fields: "필수입력 사항"
+    optional_fields: "선택입력 사항"
+    save: "저장"
+    joined_on: "%{date} 가입"
+    login_count: "로그인 %{count}회"
+    basic_info: "기본 정보"
+    description_placeholder: "나를 한 줄로 소개해 주세요"
+    profile_photo: "프로필 사진"
+    photo_help: "JPG, PNG, WEBP 이미지. 정사각형으로 잘려 표시됩니다."
+    delete_photo: "사진 삭제"
+    login_info: "로그인 정보"
+    login_info_help: "이메일이나 비밀번호를 바꿀 때만 현재 비밀번호를 입력하세요. 다른 항목은 비밀번호 없이 저장됩니다."
+    new_password: "새 비밀번호"
+    new_password_placeholder: "바꾸지 않으려면 비워 두세요"
+    password_min: "4자 이상"
+    delete_account: "회원 탈퇴"
+    delete_account_help: "탈퇴하면 계정과 함께 작성한 글이 모두 삭제되며 되돌릴 수 없습니다."
+
   answer : '답변'
   no_answer : '미답변'
 

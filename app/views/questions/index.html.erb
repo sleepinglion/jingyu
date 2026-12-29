@@ -8,8 +8,8 @@
 					<div class="sl-list-main">
 						<h2 class="sl-list-title">
 							<% if question.secret? %>
-								<i class="material-icons sl-lock" title="비밀글">lock</i>
-								<% if can? :show, question %><%= link_to question.title, question %><% else %><span class="text-muted">비밀글입니다.</span><% end %>
+								<i class="material-icons sl-lock" title="<%= t('ui.secret_post') %>">lock</i>
+								<% if can? :show, question %><%= link_to question.title, question %><% else %><span class="text-muted"><%= t('ui.secret_post_notice') %></span><% end %>
 							<% else %>
 								<%= link_to question.title, question %>
 							<% end %>

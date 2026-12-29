@@ -13,7 +13,7 @@ class Users::RegistrationsController < ApplicationController
     @user = User.new(sign_up_params)
 
     if Rails.env.production? && !verify_turnstile
-      flash.now[:alert] = "로봇 차단됨"
+      flash.now[:alert] = t("ui.robot_blocked")
       render :new, status: :unprocessable_content
     elsif @user.save
       start_session_for @user
@@ -53,7 +53,7 @@ class Users::RegistrationsController < ApplicationController
   # 저장에 실패해도 머리글의 current_user 이름이 바뀌어 보이지 않도록 따로 읽는다
   def set_account
     @user = User.find(current_user.id)
-    @title = t(:account_edit_title, default: "회원정보 수정")
+    @title = t(:account_edit_title)
   end
 
   def sign_up_params

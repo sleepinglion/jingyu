@@ -1,4 +1,4 @@
-<nav class="sl-pills" aria-label="<%= t('activerecord.models.blog') %> 카테고리">
+<nav class="sl-pills" aria-label="<%= t('ui.category_nav', name: t('activerecord.models.blog')) %>">
   <%= link_to t(:all_category), blogs_path, class: ('active' unless @blog_category.present?) %>
   <% if @blog_categories.present? %>
     <% @blog_categories.each do |blog_category| %>

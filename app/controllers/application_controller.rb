@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   def default_meta_tags
     meta_title       = @title.presence || t(:default_title)
     # 2페이지부터는 제목이 1페이지와 겹치지 않도록 페이지 번호를 붙임
-    meta_title       = "#{meta_title} (#{params[:page].to_i}페이지)" if action_name == 'index' && params[:page].to_i > 1
+    meta_title       = "#{meta_title} #{t('ui.page_suffix', page: params[:page].to_i)}" if action_name == 'index' && params[:page].to_i > 1
     meta_description = compose_meta_description.presence || t(:meta_description)
     meta_image       = absolute_seo_url(@meta_image.presence || t(:meta_image))
     canonical        = @meta_url.presence || canonical_url_for_current_page
@@ -152,6 +152,14 @@ class ApplicationController < ActionController::Base
   end
 
   protected
+
+  # 언어는 주소의 ?locale= 로만 정한다. 없거나 지원하지 않는 값이면 기본 언어(ko)
+  # rescue_from 에서 처리하는 안내 문구까지 같은 언어로 나오도록 process_action 전체를 감싼다
+  def process_action(*)
+    requested = params[:locale].to_s
+    locale = I18n.available_locales.find { |l| l.to_s == requested } || I18n.default_locale
+    I18n.with_locale(locale) { super }
+  end
 
   # 기본 locale 제거 + page=1 제거
   # 예:

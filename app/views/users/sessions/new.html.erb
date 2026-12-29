@@ -1,17 +1,17 @@
-<div class="sl-auth" data-controller="login">
+<div class="sl-auth" data-controller="login" data-login-remember-confirm-value="<%= t('ui.remember_confirm') %>">
 	<div class="sl-auth-card">
 		<div class="sl-auth-head">
 			<%= image_tag '/images/icon.svg', alt: '', width: 64, height: 64, class: 'sl-auth-logo' %>
 			<h1><%= t(:service_name) %></h1>
-			<p>로그인하고 댓글과 글을 남겨보세요</p>
+			<p><%= t('ui.login_intro') %></p>
 		</div>
 
 		<%= render 'users/sns' %>
 
 		<div class="sl-auth-divider" data-login-target="noSnsIdParent">
-			<span>또는</span>
+			<span><%= t('ui.or') %></span>
 			<button type="button" class="btn sl-btn-outline w-100" data-login-target="noSnsId" data-action="click->login#toggle">
-				<i class="material-icons">mail_outline</i>SNS계정 없음 · 이메일로 로그인
+				<i class="material-icons">mail_outline</i><%= t('ui.login_with_email') %>
 			</button>
 		</div>
 
@@ -34,6 +34,6 @@
 			<% end %>
 		</div>
 
-		<p class="sl-auth-foot">아직 회원이 아니신가요? <%= link_to t(:new_user), new_user_registration_path %></p>
+		<p class="sl-auth-foot"><%= t('ui.not_a_member') %> <%= link_to t(:new_user), new_user_registration_path %></p>
 	</div>
 </div>

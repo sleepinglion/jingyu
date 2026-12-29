@@ -8,8 +8,7 @@ class GuestBooksController < ApplicationController
   before_action -> { authorize! :destroy, @guest_book }, only: [:destroy]
   count_views :guest_book
 
-  def initialize(*params)
-    super(*params)
+  before_action do
     @title = t('activerecord.models.guest_book')
     @meta_description = t(:meta_description_guest_book)
   end

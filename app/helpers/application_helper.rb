@@ -6,7 +6,21 @@ module ApplicationHelper
   end
 
   def link_to_home
-    link_to('홈', root_path, :title => '홈으로')
+    link_to(t(:home), root_path, :title => t(:link_home))
+  end
+
+  LANGUAGE_NAMES = { ko: '한국어', en: 'English', 'zh-CN': '中文' }.freeze
+
+  # 같은 화면을 다른 언어로 보는 주소. 기본 언어는 주소에 locale 을 붙이지 않는다
+  def language_links
+    get = request.get? || request.head?
+    path = get ? request.path : '/'
+    query = get ? request.query_parameters.except('locale') : {}
+
+    LANGUAGE_NAMES.map do |locale, name|
+      params = locale == I18n.default_locale ? query : query.merge('locale' => locale.to_s)
+      [locale, name, params.present? ? "#{path}?#{params.to_query}" : path]
+    end
   end
 
   def manage_width(model)

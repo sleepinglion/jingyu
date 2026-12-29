@@ -16,7 +16,7 @@ class BlogsController < ApplicationController
     if params[:blog_category_id]
       @blog_category = BlogCategory.find(params[:blog_category_id])
       @title = "#{@blog_category.title} - #{t('activerecord.models.blog')}"
-      @meta_description = "#{@blog_category.title} 카테고리 글 목록입니다. #{t(:meta_description_blog)}"
+      @meta_description = t('ui.category_description', category: @blog_category.title, more: t(:meta_description_blog))
       @blogs = Blog.where(enable: true, blog_category_id: @blog_category.id).order(id: :desc).page(params[:page]).per(15)
     else
       @title = t('activerecord.models.blog')

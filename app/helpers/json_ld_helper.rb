@@ -57,7 +57,7 @@ module JsonLdHelper
       "description": seo_text(post.description.presence || post.content),
       "image": image || absolute_seo_url(t(:meta_image)),
       "author": json_ld_author(post.user),
-      "publisher": { "@id": "#{site_url}/#person", "@type": "Person", "name": SITE_OWNER_NAME, "url": "#{site_url}/" },
+      "publisher": json_ld_owner,
       "articleSection": post.blog_category&.title,
       "keywords": post.tags.map(&:name).presence&.join(', '),
       "inLanguage": I18n.locale.to_s,
@@ -78,7 +78,7 @@ module JsonLdHelper
       "url": gallery_url(gallery),
       "contentUrl": absolute_seo_url(gallery.photo.url),
       "thumbnailUrl": absolute_seo_url(gallery.photo.medium_thumb.url),
-      "creator": { "@type": "Person", "name": SITE_OWNER_NAME },
+      "creator": json_ld_owner,
       "creditText": SITE_OWNER_NAME,
       "copyrightNotice": SITE_OWNER_NAME,
       "datePublished": gallery.created_at.iso8601,
@@ -217,9 +217,16 @@ module JsonLdHelper
     t(:site_full_url)
   end
 
+  # 사이트 주인. 어느 페이지에서나 같은 인물로 인식되도록 @id, 이름, url 을 통일
+  def json_ld_owner
+    { "@type": "Person", "@id": "#{site_url}/#person", "name": SITE_OWNER_NAME, "url": "#{site_url}/" }
+  end
+
+  # 글 작성자. 작성자를 알 수 없으면 사이트 주인으로 본다
   def json_ld_author(user, fallback: nil)
-    name = user&.nickname.presence || fallback.presence || SITE_OWNER_NAME
-    { "@type": "Person", "name": name, "url": "#{site_url}/" }
+    return json_ld_owner if user.nil? && fallback.blank?
+
+    json_ld_member(user, fallback: fallback)
   end
 
   def plain(content)
@@ -230,11 +237,20 @@ module JsonLdHelper
     end
   end
 
-  def answer_entity(text, author_name, created_at, url)
+  # 회원 페이지가 없는 사이트라 url 은 회원이 등록한 홈페이지만 쓴다. 관리자는 사이트 주인
+  def json_ld_member(user, fallback: nil)
+    return json_ld_owner if user&.admin?
+
+    url = user.url if user&.url.to_s.match?(%r{\Ahttps?://}i)
+    { "@type": "Person", "name": user&.nickname.presence || fallback.presence || t('ui.anonymous'), "url": url }.compact
+  end
+
+  def answer_entity(text, user, created_at, url)
     {
       "@type": "Answer",
       "text": text,
-      "author": { "@type": "Person", "name": author_name.presence || "익명" },
+      "upvoteCount": 0, # 추천 기능이 없다
+      "author": json_ld_member(user),
       "datePublished": created_at&.iso8601,
       "url": url
     }.compact
@@ -244,12 +260,12 @@ module JsonLdHelper
     url = question_url(question)
 
     answers = question.answers.where(enable: true).to_a.map do |answer|
-      [answer.accepted?, answer_entity(plain(answer.content), answer.user&.nickname, answer.created_at, nil)]
+      [answer.accepted?, answer_entity(plain(answer.content), answer.user, answer.created_at, url)]
     end
 
-    # 이 사이트는 댓글로 답변하므로 댓글도 답변으로 포함
-    question.comment_threads.each do |comment|
-      answers << [false, answer_entity(plain(comment.body), comment.user&.nickname, comment.created_at, "#{url}#comment#{comment.id}")]
+    # 이 사이트는 댓글로 답변하므로 댓글도 답변으로 포함. 댓글에 달린 답글은 답변이 아니므로 제외
+    question.comment_threads.where(parent_id: nil).includes(:user).order(:created_at).each do |comment|
+      answers << [false, answer_entity(plain(comment.body), comment.user, comment.created_at, "#{url}#comment#{comment.id}")]
     end
 
     answers.reject! { |_, a| a[:text].blank? }
@@ -262,8 +278,9 @@ module JsonLdHelper
       "name": question.title.to_s.squish,
       "text": plain(question.content).presence || question.title.to_s.squish,
       "answerCount": answers.size,
+      "upvoteCount": 0,
       "datePublished": question.created_at.iso8601,
-      "author": { "@type": "Person", "name": question.user&.nickname.presence || question.try(:name).presence || "익명" }
+      "author": json_ld_member(question.user, fallback: question.try(:name))
     }
 
     entity[:acceptedAnswer] = accepted if accepted

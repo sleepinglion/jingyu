@@ -1,16 +1,14 @@
 ja:
-  application_name : '웹프로그래머 잠자는사자의 집'
-  meta_description : '깨끗한웹을 꿈꾸는 웹프로그래머 잠자는사자의 집입니다.'
-  meta_description_intro : '웹프로그래머 잠자는사자를 여러분께 소개합니다.'
-  meta_description_about : '웹프로그래머 잠자는 사자의 집소개'
-  meta_description_blog : '웹프로그래머 잠자는사자의 블로그'
-  meta_description_gallery : '웹프로그래머 잠자는사자의 사진첩'
-  meta_description_question : '웹프로그래머 잠자는사자에게 질문 , 요청'
-  meta_description_portfolio : '웹프로그래머 잠자는사자의 포트폴리오'
-  meta_description_guest_book : '웹프로그래머 잠자는사자의 방명록'
-  meta_keywords : '정종호,웹프로그래머,웹표준,퍼블리셔,웹개발,리눅스,html,html5,javascript,php,ruby,rails,레일즈,퍼블리싱,publishing,잠자는사자,SL,SleepingLion,Sleeping-Lion'
-  meta_image : 'http://images.sleepinglion.pe.kr/sl.jpg'
-  meta_url : 'http://www.sleepinglion.pe.kr'
+  application_name: "チョン・ジンギュの家"
+  meta_description: "韓国・長水出身のチョン・ジンギュのブログです。環境技術、卓球、家族と日常、政治・歴史などを写真とともに紹介します。"
+  meta_description_intro: "韓国・長水出身のチョン・ジンギュを紹介します。"
+  meta_description_about: "チョン・ジンギュの家の紹介"
+  meta_description_blog: "チョン・ジンギュのブログ"
+  meta_description_gallery: "チョン・ジンギュのフォトギャラリー"
+  meta_description_question: "チョン・ジンギュへの質問・リクエスト"
+  meta_description_guest_book: "チョン・ジンギュのゲストブック"
+  meta_image : 'https://www.jingyu.pe.kr/images/og_default_intl.jpg'
+  meta_url: "https://www.jingyu.pe.kr"
   title_separator : '-'
 
   english : '영어'
@@ -18,8 +16,8 @@ ja:
   chineses : '중국어'
   japanese : '일본어'
 
-  menu_home : '잠자는사자의 집'
-  menu_sl : '잠자는사자'
+  menu_home: "チョン・ジンギュの家"
+  menu_sl: "チョン・ジンギュ"
   submenu_sl : '소개'
   submenu_diary : '일기'
   submenu_essay : '생각'

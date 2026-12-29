@@ -8,7 +8,7 @@
           <strong><%= author %></strong>
           <time datetime="<%= comment.created_at.iso8601 %>" title="<%= comment.created_at.strftime('%Y-%m-%d %H:%M') %>"><%= time_ago_in_words(comment.created_at) %></time>
           <% if user_signed_in? && (comment.user_id == current_user.id || current_user.admin?) %>
-            <%= link_to "지우기", comment_path(comment), method: :delete, remote: false, rel: "nofollow", data: { confirm: "정말로 지우시겠습니까?" }, class: "sl-comment-delete" %>
+            <%= link_to t('ui.comment_delete'), comment_path(comment), method: :delete, remote: false, rel: "nofollow", data: { confirm: t('ui.comment_delete_confirm') }, class: "sl-comment-delete" %>
           <% end %>
         </div>
         <%= content_tag(:div, comment.body, class: "sl-comment-body") %>
@@ -24,7 +24,7 @@
               <%= f.text_area :body, class: 'form-control' %>
             </div>
             <div class="field form-group">
-              <%= submit_tag "답댓글 작성", class: "btn sl-btn-primary" %>
+              <%= submit_tag t('ui.reply_submit'), class: "btn sl-btn-primary" %>
             </div>
           <% end %>
         </div>

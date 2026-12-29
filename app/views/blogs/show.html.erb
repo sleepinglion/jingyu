@@ -27,7 +27,7 @@
 
 	<% if @related_blogs.present? %>
 		<section class="sl-related">
-			<h3><i class="material-icons">auto_stories</i>관련 글</h3>
+			<h3><i class="material-icons">auto_stories</i><%= t('ui.related_posts') %></h3>
 			<ul>
 				<% @related_blogs.each do |blog| %>
 					<li><%= link_to blog.title, blog_path(blog) %></li>

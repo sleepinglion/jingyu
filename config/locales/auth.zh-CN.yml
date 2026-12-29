@@ -1,0 +1,29 @@
+zh-CN:
+  activerecord:
+    attributes:
+      user:
+        remember_me: "记住登录状态"
+        password_challenge: "当前密码"
+  auth:
+    unauthenticated: "请先登录或注册。"
+    already_authenticated: "您已登录。"
+    too_many_attempts: "尝试次数过多，请稍后再试。"
+    signed_in: "登录成功。"
+    signed_out: "已退出登录。"
+    signed_up: "欢迎！注册成功。"
+    updated: "账号信息已更新。"
+    destroyed: "账号已注销，期待您再次光临。"
+    omniauth_failure: "无法使用该账号登录，请重试。"
+    forgot_password: "忘记密码？"
+    send_reset: "发送密码重置链接"
+    change_password: "修改密码"
+    new_password: "新密码"
+    new_password_confirmation: "确认新密码"
+    reset_instructions: "如果您的邮箱已注册，几分钟内将收到密码重置链接。"
+    invalid_token: "密码重置链接无效或已过期，请重新申请。"
+    password_updated: "密码已修改，您现已登录。"
+    mailer:
+      subject: "密码重置说明"
+      greeting: "%{name}，您好："
+      instruction: "请在6小时内点击以下链接修改密码。"
+      ignore: "如果您没有提出此请求，请忽略本邮件。"

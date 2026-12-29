@@ -13,8 +13,8 @@
 			<strong><%= @user.nickname_was %></strong>
 			<span><%= @user.email_was %></span>
 			<small>
-				<%= l @user.created_at.to_date, format: :long %> 가입
-				<% if @user.sign_in_count.to_i > 0 %> · 로그인 <%= @user.sign_in_count %>회<% end %>
+				<%= t('ui.joined_on', date: l(@user.created_at.to_date, format: :long)) %>
+				<% if @user.sign_in_count.to_i > 0 %> · <%= t('ui.login_count', count: @user.sign_in_count) %><% end %>
 			</small>
 		</div>
 	</div>
@@ -24,14 +24,14 @@
 		<%= render "users/shared/error_messages", resource: @user %>
 
 		<div class="sl-account-card">
-			<h3>기본 정보</h3>
+			<h3><%= t('ui.basic_info') %></h3>
 			<div class="mb-3">
 				<%= f.label :nickname, class: 'form-label' %>
 				<%= f.text_field :nickname, class: 'form-control', required: true, maxlength: 60, autocomplete: 'nickname' %>
 			</div>
 			<div class="mb-3">
 				<%= f.label :description, class: 'form-label' %>
-				<%= f.text_field :description, class: 'form-control', maxlength: 150, placeholder: '나를 한 줄로 소개해 주세요' %>
+				<%= f.text_field :description, class: 'form-control', maxlength: 150, placeholder: t('ui.description_placeholder') %>
 			</div>
 			<div>
 				<%= f.label :url, class: 'form-label' %>
@@ -40,7 +40,7 @@
 		</div>
 
 		<div class="sl-account-card">
-			<h3>프로필 사진</h3>
+			<h3><%= t('ui.profile_photo') %></h3>
 			<%= f.fields_for :user_pictures, picture do |pp| %>
 				<div class="sl-account-picture" data-controller="picture">
 					<div class="sl-account-picture-preview">
@@ -49,11 +49,11 @@
 					</div>
 					<div class="sl-account-picture-input">
 						<%= pp.file_field :picture, accept: 'image/*', class: 'form-control', data: { action: 'change->picture#preview' } %>
-						<p class="form-text mb-0">JPG, PNG, WEBP 이미지. 정사각형으로 잘려 표시됩니다.</p>
+						<p class="form-text mb-0"><%= t('ui.photo_help') %></p>
 						<% if current_picture %>
 							<div class="form-check mt-2">
 								<%= pp.check_box :_destroy, class: 'form-check-input', data: { action: 'change->picture#toggleDelete' } %>
-								<%= pp.label :_destroy, '사진 삭제', class: 'form-check-label' %>
+								<%= pp.label :_destroy, t('ui.delete_photo'), class: 'form-check-label' %>
 							</div>
 						<% end %>
 					</div>
@@ -62,17 +62,17 @@
 		</div>
 
 		<div class="sl-account-card">
-			<h3>로그인 정보</h3>
-			<p class="sl-account-help">이메일이나 비밀번호를 바꿀 때만 현재 비밀번호를 입력하세요. 다른 항목은 비밀번호 없이 저장됩니다.</p>
+			<h3><%= t('ui.login_info') %></h3>
+			<p class="sl-account-help"><%= t('ui.login_info_help') %></p>
 			<div class="mb-3">
 				<%= f.label :email, class: 'form-label' %>
 				<%= f.email_field :email, class: 'form-control', required: true, autocomplete: 'email' %>
 			</div>
 			<div class="row g-3 mb-3">
 				<div class="col-12 col-md-6">
-					<%= f.label :password, '새 비밀번호', class: 'form-label' %>
-					<%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', placeholder: '바꾸지 않으려면 비워 두세요' %>
-					<p class="form-text mb-0">4자 이상</p>
+					<%= f.label :password, t('ui.new_password'), class: 'form-label' %>
+					<%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', placeholder: t('ui.new_password_placeholder') %>
+					<p class="form-text mb-0"><%= t('ui.password_min') %></p>
 				</div>
 				<div class="col-12 col-md-6">
 					<%= f.label :password_confirmation, class: 'form-label' %>
@@ -87,16 +87,16 @@
 
 		<div class="sl-account-actions">
 			<%= link_to t(:link_back), root_path, class: 'btn btn-outline-secondary' %>
-			<%= f.submit '저장', class: 'btn btn-primary px-4' %>
+			<%= f.submit t('ui.save'), class: 'btn btn-primary px-4' %>
 		</div>
 	<% end %>
 
 	<div class="sl-account-card sl-account-danger">
 		<div>
-			<h3>회원 탈퇴</h3>
-			<p class="mb-0">탈퇴하면 계정과 함께 작성한 글이 모두 삭제되며 되돌릴 수 없습니다.</p>
+			<h3><%= t('ui.delete_account') %></h3>
+			<p class="mb-0"><%= t('ui.delete_account_help') %></p>
 		</div>
-		<%= button_to '회원 탈퇴', user_registration_path, method: :delete,
+		<%= button_to t('ui.delete_account'), user_registration_path, method: :delete,
 		              class: 'btn btn-outline-danger',
 		              form: { data: { turbo_confirm: t(:delete_user_cascade_confirm) } } %>
 	</div>
